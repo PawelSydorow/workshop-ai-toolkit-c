@@ -2,7 +2,7 @@
 // Statyczna kontrola skilla: kontrakt (sekcja 6 specyfikacji) i wzorce ryzyka.
 // Bez modelu, bez sieci, bez sekretów.
 // Użycie: node scripts/lint-skill.mjs <katalog-skilla>... [--json wynik.json]
-import { writeFileSync, readFileSync, existsSync } from "node:fs";
+import { writeFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSkill, loadCases, listFiles } from "./lib/skill.mjs";
@@ -136,7 +136,14 @@ if (args.length === 0) {
   process.exit(2);
 }
 
-const results = args.map(lintSkill);
+// npm na Windowsie uruchamia skrypty przez cmd.exe, a ten nie rozwija gwiazdki
+const dirs = args.flatMap((arg) => {
+  if (!/[\\/]\*$/.test(arg)) return [arg];
+  const parent = arg.slice(0, -2);
+  return readdirSync(parent, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => join(parent, e.name)).sort();
+});
+
+const results = dirs.map(lintSkill);
 for (const r of results) {
   const icon = { pass: "✔", warn: "⚠", block: "✖" }[r.verdict];
   console.log(`${icon} ${r.skill}: ${r.verdict}`);
