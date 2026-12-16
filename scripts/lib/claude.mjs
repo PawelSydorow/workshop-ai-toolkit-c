@@ -16,7 +16,11 @@ export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, json
     "--disallowedTools", "Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent",
   ];
   // --bare: bez hooków, pluginów, MCP i automatycznego CLAUDE.md – dla agenta na niezaufanym kodzie.
-  if (bare) args.push("--bare");
+  // Tryb --bare nie czyta CLAUDE_CODE_OAUTH_TOKEN, więc przy tokenie z `claude setup-token`
+  // izolację dają puste źródła ustawień, --strict-mcp-config i wyłączone CLAUDE.md oraz pamięć.
+  const oauthOnly = !process.env.ANTHROPIC_API_KEY && Boolean(process.env.CLAUDE_CODE_OAUTH_TOKEN);
+  if (bare && !oauthOnly) args.push("--bare");
+  const isolationEnv = bare && oauthOnly ? { CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1" } : {};
   // Reguły deny podane wprost – nie zależą od tego, czy tryb wczyta ustawienia projektu.
   if (settings) args.push("--settings", JSON.stringify(settings));
   if (appendSystemPromptFile) args.push("--append-system-prompt-file", appendSystemPromptFile);
@@ -30,7 +34,7 @@ export function runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, json
   return new Promise((resolve) => {
     const child = spawn(bin, args, {
       cwd,
-      env: { ...process.env, ...env },
+      env: { ...process.env, ...isolationEnv, ...env },
       stdio: ["ignore", "pipe", "pipe"],
     });
     let buffer = "";

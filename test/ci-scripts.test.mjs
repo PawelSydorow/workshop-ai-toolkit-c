@@ -196,7 +196,12 @@ console.log(JSON.stringify({ type: "result", result: "", is_error: false, total_
 `);
   chmodSync(bin, 0o755);
   const out = join(repo, "..", `plan-${Date.now()}.json`);
-  execFileSync("node", [join(ROOT, "scripts/agent-review.mjs"), "--kind", "plan", "--repo", repo, "--base", base, "--json", out], { env: { ...process.env, CLAUDE_BIN: bin } });
+  const review = (auth) => execFileSync("node", [join(ROOT, "scripts/agent-review.mjs"), "--kind", "plan", "--repo", repo, "--base", base, "--json", out],
+    { env: { ...process.env, ANTHROPIC_API_KEY: "", CLAUDE_CODE_OAUTH_TOKEN: "", ...auth, CLAUDE_BIN: bin } });
+  // Token z `claude setup-token`: --bare go nie czyta, więc izolacja bez --bare.
+  review({ CLAUDE_CODE_OAUTH_TOKEN: "test-oauth-token" });
+  assert.ok(!JSON.parse(readFileSync(log, "utf8")).args.includes("--bare"));
+  review({ ANTHROPIC_API_KEY: "test-api-key" });
   const result = JSON.parse(readFileSync(out, "utf8")).results;
   assert.equal(result.length, 1, "review tylko planu, nie pliku -review");
   assert.equal(result[0].verdict, "changes");
