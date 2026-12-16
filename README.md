@@ -11,6 +11,7 @@ zestaw skilli, do którego pisze wiele osób, i jak te skille pracują w przepł
 | `plugins/rezerwo-skills/skills/` | Skille (plugin Claude Code) |
 | [`.claude/skills/onboard/`](.claude/skills/onboard/SKILL.md) | Ręczne demo warsztatowe `/onboard`, poza pluginem |
 | `app/` | Aplikacja Rezerwo (API .NET 10 + frontend Next.js) do ćwiczeń z implementacji – instrukcja w [`app/README.md`](app/README.md) |
+| `tickets/` | Zadania do ćwiczenia: `ISSUE-<n>.md`, kopie issue z GitHuba |
 | `.plans/` | Plany, review planów i review implementacji po angielsku (`<TICKET>.md`, `<TICKET>-review.md`, `<TICKET>-impl-review.md`) |
 | `fixtures/mini-app/` | Mały wymyślony projekt, na którym działają evale skilli |
 | `scripts/`, `prompts/`, `schemas/` | CI: lint, kontrola bezpieczeństwa, eval, raporty |
@@ -62,24 +63,24 @@ Demo nie nadaje uprawnień do Bash ani nie zmienia ustawień sandboxa. Jeśli od
 lub sandbox zablokuje połączenie, onboarding skończy się bez potwierdzenia demo, bez ponawiania
 poza sandboxem. `/onboard` uruchamiasz ręcznie tylko w tym repozytorium; nie jest częścią pluginu.
 
-### W2: popraw skill i udowodnij, że jest lepszy
+### Ćw. 4: pełne rez-delivery
 
-1. Zrób fork `jploskonka/workshop-ai-toolkit-c`, sklonuj swój fork i utwórz gałąź `skill/<twoje-imie>-<skill>`.
-2. Popraw skill `rez-*`, uruchom `npm run lint`, wypchnij gałąź do forka i otwórz PR do `main` w `jploskonka/workshop-ai-toolkit-c`. Szczegóły w [CONTRIBUTING.md](CONTRIBUTING.md).
-3. Pełne CI startuje automatycznie. Eval porównuje punkty i koszt wersji z PR-a i wersji bazowej.
+1. Zrób fork `jploskonka/workshop-ai-toolkit-c` na GitHubie i sklonuj swój fork:
+   `git clone <URL twojego forka>`, potem `cd workshop-ai-toolkit-c`.
+2. Utwórz gałąź `skill/<twoje-imie>-<skill>` i uruchom `claude`.
+3. Wybierz zadanie:
+   - jedno z [`tickets/`](tickets/) (`ISSUE-1` do `ISSUE-4`, te same co issue w repozytorium), albo
+   - własny pomysł na skill z Ćw. 3: zapisz go jako `tickets/SKILL-<twoje-imie>.md`
+     (problem, co ma zrobić skill, jak sprawdzić, że działa).
+4. Uruchom `/rez-delivery ISSUE-1` (albo `/rez-delivery SKILL-<twoje-imie>`). Przepływ:
+   `rez-plan` → `rez-plan-review` → zatrzymanie na twoją decyzję → `rez-implement` →
+   `rez-implementation-review` → `pr-description`. Plan i review trafiają do `.plans/`.
+5. Uruchom `npm run lint`, zrób commit, wypchnij gałąź do forka i otwórz PR do `main`
+   w `jploskonka/workshop-ai-toolkit-c`. Opis PR-a weź z `pr-description`.
+6. Poczekaj na CI (kilka minut). Gotowe: check `gate` jest zielony, a w PR-ze jest komentarz
+   z wynikiem lintu, kontroli bezpieczeństwa, evala i kosztem.
 
-
-### W3: od ticketu do PR-a
-
-Zadanie: [`app/tickets/REZ-101.md`](app/tickets/REZ-101.md) (liczba rezerwacji sali w bieżącym tygodniu, API).
-Szybsze osoby: zadania zapasowe w [`app/archive/prior-tickets/`](app/archive/prior-tickets/).
-Przygotowanie aplikacji: `cd app && ./setup.sh all` (Windows: `./setup.ps1 all`).
-
-W katalogu głównym repozytorium uruchom `claude` i przejdź przez przepływ:
-`rez-plan` → `rez-plan-review` → `rez-implement` → PR (opis: `pr-description`).
-Ten sam przepływ jedną komendą: `/rez-delivery REZ-101` (zatrzymuje się po review planu i czeka na zatwierdzenie).
-Plan i review planu trafiają do `.plans/` i są częścią PR-a. Funkcji nie testujemy w przeglądarce –
-patrzymy, co zrobi CI.
+CI ocenia zmiany w skillach. PR bez zmiany w skillu przejdzie bez evala i bez komentarza.
 
 ## Jak działa kontrola skilli
 
