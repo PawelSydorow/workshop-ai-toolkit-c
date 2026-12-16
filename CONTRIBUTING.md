@@ -6,11 +6,11 @@ Nowy skill dodajesz tak samo, tylko w nowym katalogu.
 
 ## 1. Fork i gałąź
 
-Zrób fork `jploskonka/workshop-ai-toolkit` na GitHubie. Sklonuj go i utwórz gałąź:
+Zrób fork `jploskonka/workshop-ai-toolkit-c` na GitHubie. Sklonuj go i utwórz gałąź:
 
 ```bash
-git clone https://github.com/<twoj-login>/workshop-ai-toolkit.git
-cd workshop-ai-toolkit
+git clone https://github.com/<twoj-login>/workshop-ai-toolkit-c.git
+cd workshop-ai-toolkit-c
 git switch -c skill/<twoje-imie>-<nazwa-skilla>
 ```
 
@@ -79,7 +79,7 @@ node scripts/lint-skill.mjs plugins/rezerwo-skills/skills/<nazwa-skilla>
 ## 4. Pull request
 
 Wypchnij gałąź do swojego forka (`git push -u origin HEAD`) i otwórz PR do `main` w
-`jploskonka/workshop-ai-toolkit`. CI uruchamia się automatycznie, bez etykiety i zatwierdzania
+`jploskonka/workshop-ai-toolkit-c`. CI uruchamia się automatycznie, bez etykiety i zatwierdzania
 kroków z modelem. Wyniki lintu, kontroli bezpieczeństwa i evalu dostaniesz w komentarzu.
 
 Eval przyjmuje tylko niewykonywalne pliki Markdown i YAML. Nie dopuszcza dowiązań,

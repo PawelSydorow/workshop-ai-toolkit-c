@@ -64,8 +64,8 @@ poza sandboxem. `/onboard` uruchamiasz ręcznie tylko w tym repozytorium; nie je
 
 ### W2: popraw skill i udowodnij, że jest lepszy
 
-1. Zrób fork `jploskonka/workshop-ai-toolkit`, sklonuj swój fork i utwórz gałąź `skill/<twoje-imie>-<skill>`.
-2. Popraw skill `rez-*`, uruchom `npm run lint`, wypchnij gałąź do forka i otwórz PR do `main` w `jploskonka/workshop-ai-toolkit`. Szczegóły w [CONTRIBUTING.md](CONTRIBUTING.md).
+1. Zrób fork `jploskonka/workshop-ai-toolkit-c`, sklonuj swój fork i utwórz gałąź `skill/<twoje-imie>-<skill>`.
+2. Popraw skill `rez-*`, uruchom `npm run lint`, wypchnij gałąź do forka i otwórz PR do `main` w `jploskonka/workshop-ai-toolkit-c`. Szczegóły w [CONTRIBUTING.md](CONTRIBUTING.md).
 3. Pełne CI startuje automatycznie. Eval porównuje punkty i koszt wersji z PR-a i wersji bazowej.
 
 

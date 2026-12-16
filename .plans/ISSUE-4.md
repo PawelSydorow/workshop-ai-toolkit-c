@@ -1,6 +1,6 @@
 # Plan: #4 – New skill: commit-message (Conventional Commits from a diff)
 
-Issue: https://github.com/jploskonka/workshop-ai-toolkit/issues/4
+Issue: https://github.com/jploskonka/workshop-ai-toolkit-c/issues/4
 
 ## Scope
 Add a `commit-message` skill that writes a Conventional Commits message from a diff, plus two eval cases on the existing `mini-app` fixture. The skill only produces text: no Bash, no git commands. We do not change `scripts/`, `fixtures/`, workflows, `plugin.json`, or the skill table in `README.md` (the issue does not ask for it).
