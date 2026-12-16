@@ -40,7 +40,7 @@ export const safe = (t) => redact(String(t ?? "")).replace(/@/g, "@​").replace
 /** Maskuje klucze API, gdyby model przepisał je do odpowiedzi. */
 export function redact(text) {
   let out = text.replace(/sk-ant-[A-Za-z0-9_-]{10,}/g, "[ukryty klucz]").replace(/sk-lf-[A-Za-z0-9-]{10,}/g, "[ukryty klucz]");
-  for (const name of ["ANTHROPIC_API_KEY", "LANGFUSE_SECRET_KEY", "GITHUB_TOKEN"]) {
+  for (const name of ["ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "LANGFUSE_SECRET_KEY", "GITHUB_TOKEN"]) {
     const v = process.env[name];
     if (v && v.length >= 8) out = out.split(v).join("[ukryty klucz]");
   }

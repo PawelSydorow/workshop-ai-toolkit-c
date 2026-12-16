@@ -122,7 +122,7 @@ jobs:
       - name: Security review
         env:
           # Klucz tylko w tym kroku.
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           SKILLS: ${{ needs.detect.outputs.skills }}
           TRUSTED_DIR: ${{ github.workspace }}/trusted
           PR_DIR: ${{ github.workspace }}/pr
@@ -171,7 +171,7 @@ jobs:
       - name: Eval (before vs after, or with vs without skill)
         if: needs.security.result == 'success'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           SKILLS: ${{ needs.detect.outputs.skills }}
           TRUSTED_DIR: ${{ github.workspace }}/trusted
           PR_DIR: ${{ github.workspace }}/pr
@@ -249,13 +249,6 @@ jobs:
           name: metrics
           path: metrics.json
           retention-days: 30
-      - name: Send metrics to Langfuse
-        env:
-          # Bez kluczy krok niczego nie wysyła; błąd wysyłki nie blokuje PR-a.
-          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
-          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
-          LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
-        run: node trusted/scripts/to-langfuse.mjs metrics.json
 
   gate:
     needs: [detect, lint, security]

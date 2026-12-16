@@ -8,7 +8,7 @@ Repozytorium zestawu skilli z CI do lintu, kontroli bezpieczeństwa, evali i rev
 - `app/` – aplikacja Rezerwo do ćwiczeń (API .NET, frontend Next.js); ma własne `AGENTS.md`, przeczytaj je przed zmianą kodu. Tickety w `app/tickets/`.
 - `.plans/` – plany i review: `<TICKET>.md`, `<TICKET>-review.md`, `<TICKET>-impl-review.md`.
 - `fixtures/mini-app/` – wymyślony projekt, na którym uruchamiane są evale. Nie ma związku z żadnym prawdziwym systemem.
-- `scripts/` – lint, kontrola bezpieczeństwa, eval, review agentem, raporty, Langfuse (Node 22, ESM, jedyna zależność: `yaml`).
+- `scripts/` – lint, kontrola bezpieczeństwa, eval, review agentem, raporty (Node 22, ESM, jedyna zależność: `yaml`).
 - `prompts/`, `schemas/` – prompty i schematy JSON dla kroków z modelem.
 - `.github/workflows/` – `skill-check` (skille): jedyny workflow CI w tym repozytorium.
 - `demo/` – źródła gałęzi demonstracyjnych (nie są częścią pluginu).

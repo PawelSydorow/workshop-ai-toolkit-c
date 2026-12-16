@@ -13,7 +13,7 @@ zestaw skilli, do którego pisze wiele osób, i jak te skille pracują w przepł
 | `app/` | Aplikacja Rezerwo (API .NET 10 + frontend Next.js) do ćwiczeń z implementacji – instrukcja w [`app/README.md`](app/README.md) |
 | `.plans/` | Plany, review planów i review implementacji po angielsku (`<TICKET>.md`, `<TICKET>-review.md`, `<TICKET>-impl-review.md`) |
 | `fixtures/mini-app/` | Mały wymyślony projekt, na którym działają evale skilli |
-| `scripts/`, `prompts/`, `schemas/` | CI: lint, kontrola bezpieczeństwa, eval, review agentem, raporty, Langfuse |
+| `scripts/`, `prompts/`, `schemas/` | CI: lint, kontrola bezpieczeństwa, eval, raporty |
 | `demo/` | Źródła gałęzi demonstracyjnych (nie są częścią pluginu) |
 
 ## Skille
@@ -94,16 +94,10 @@ workflow [`skill-check`](.github/workflows/skill-check.yml):
    Nowy skill: ze skillem kontra bez skilla. Wynik to punkty za checki i ocenę sędziego, koszt, czas
    i informacja, czy skill się uruchomił.
 4. **Raport** – jeden komentarz w PR-ze, aktualizowany przy kolejnych pushach, artefakt
-   `metrics.json` (kontrakt w [`schemas/metrics.json`](schemas/metrics.json)) i ślad w Langfuse.
+   `metrics.json` (kontrakt w [`schemas/metrics.json`](schemas/metrics.json)).
 
 Check `gate` zbiera wyniki lintu i kontroli bezpieczeństwa. Zmiany w konfiguracji CI wymagają review właściciela.
 Eval jest informacją dla autora i recenzenta, nie warunkiem merge'a.
-
-## Langfuse
-
-Każdy przebieg `skill-check` wysyła jeden ślad (OTLP) z metadanymi PR-a i jedną
-generacją na wywołanie modelu (model, tokeny, koszt). Bez sekretów
-`LANGFUSE_PUBLIC_KEY` i `LANGFUSE_SECRET_KEY` wysyłka jest pomijana.
 
 ## Dokumentacja (OpenWiki)
 
@@ -150,7 +144,7 @@ nie do `/mnt/c`.
 ## Uruchamianie lokalnie
 
 Wymaga Node 22+ (testy fixture'a: Node 23+). Kontrola bezpieczeństwa, eval i review agentem
-wymagają zalogowanego Claude Code albo `ANTHROPIC_API_KEY` i kosztują.
+wymagają zalogowanego Claude Code i kosztują.
 
 ```bash
 npm ci
@@ -163,6 +157,5 @@ node scripts/run-eval.mjs <katalog-nowej-wersji> --baseline plugins/rezerwo-skil
 Zmienne: `EVAL_MODEL`, `EVAL_JUDGE_MODEL`, `SECURITY_MODEL`, `REVIEW_MODEL`, `EVAL_BUDGET_USD` (domyślnie 2),
 `EVAL_CASE_BUDGET_USD` (0,5), `REVIEW_BUDGET_USD` (0,5), `KEEP_RUNS=1` zostawia kopie robocze do wglądu.
 
-Sekrety i zmienne repozytorium: `ANTHROPIC_API_KEY` (osobny klucz z niskim limitem, unieważniany
-po warsztacie), `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, zmienna `LANGFUSE_HOST`
-(np. `https://cloud.langfuse.com`), opcjonalnie `EVAL_BUDGET_USD`, `EVAL_CASE_BUDGET_USD`.
+Sekret repozytorium: `CLAUDE_CODE_OAUTH_TOKEN` (token z `claude setup-token`, unieważniany po warsztacie).
+Opcjonalne zmienne: `EVAL_BUDGET_USD`, `EVAL_CASE_BUDGET_USD`.
