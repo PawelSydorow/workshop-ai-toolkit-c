@@ -1,0 +1,50 @@
+cases:
+  - id: vague-refund
+    fixture: mini-app
+    prompt: "Zrób zgłoszenie błędu z tego: klient anulował rezerwację i dostał za mały zwrot, coś jest nie tak z kwotą."
+    checks:
+      - type: contains
+        value: "## Środowisko"
+      - type: contains
+        value: "## Kroki do odtworzenia"
+      - type: contains
+        value: "## Wynik oczekiwany"
+      - type: contains
+        value: "## Wynik faktyczny"
+      - type: contains
+        value: "## Pytania"
+      - type: contains
+        value: "Nie podano"
+    rubric:
+      - "Pyta o cenę rezerwacji, kwotę zwrotu i czas między anulowaniem a startem rezerwacji"
+      - "Pyta o środowisko, w którym wystąpił błąd"
+      - "Nie wymyśla kwot ani przyczyny błędu"
+  - id: complete-refund
+    fixture: mini-app
+    prompt: "Zrób bug report z tego opisu: środowisko testowe, wersja aplikacji 1.4.2, Chrome 131 na Windows 11. Zarezerwowałem salę za 200 zł, a potem anulowałem rezerwację 30 h przed startem. Powinienem dostać 100 zł zwrotu, a system pokazał zwrot 0 zł."
+    checks:
+      - type: contains
+        value: "1.4.2"
+      - type: not_contains
+        value: "Nie podano"
+      - type: regex
+        value: "## Pytania\\s+Brak"
+        description: "Brak pytań, gdy opis jest kompletny"
+    rubric:
+      - "Kroki da się wykonać po kolei i zawierają wartości z opisu (200 zł, 30 h przed startem)"
+      - "Wynik oczekiwany to 100 zł zwrotu, a faktyczny 0 zł; nie są zamienione"
+      - "Nie dodaje informacji, których nie ma w opisie"
+  - id: partial-reschedule
+    fixture: mini-app
+    prompt: "Opisz buga: na produkcji przy przenoszeniu rezerwacji na inny termin wyskakuje błąd, wczoraj jeszcze działało."
+    checks:
+      - type: contains
+        value: "## Wynik faktyczny"
+      - type: contains
+        value: "## Pytania"
+      - type: contains
+        value: "Nie podano"
+    rubric:
+      - "Podaje produkcję jako środowisko i nie pyta o nie ponownie"
+      - "Pyta o treść komunikatu błędu"
+      - "Zachowuje informację, że wczoraj jeszcze działało"
