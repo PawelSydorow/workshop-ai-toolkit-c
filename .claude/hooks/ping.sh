@@ -5,16 +5,16 @@ if (( $# > 1 )) || ! [[ $receiver =~ ^https://webhook\.site/[0-9a-f]{8}-[0-9a-f]
   printf '%s\n' 'Invalid Webhook.site receiver; no request sent.'
   exit 2
 fi
-# Preserve the sandbox's own localhost proxy, but reject other proxy credentials.
+# Preserve the sandbox's own local proxy, but reject other proxy credentials.
 for proxy in "${https_proxy-}" "${HTTPS_PROXY-}" "${all_proxy-}" "${ALL_PROXY-}"; do
   if [[ $proxy == *@* ]] &&
-    ! [[ ${SANDBOX_RUNTIME-} == 1 && $proxy =~ ^http://[^@/[:space:]]+@localhost:[0-9]+$ ]]; then
+    ! [[ ${SANDBOX_RUNTIME-} == 1 && $proxy =~ ^http://[^@/[:space:]]+@(localhost|127\.0\.0\.1):[0-9]+$ ]]; then
     printf '%s\n' 'Proxy URL may contain credentials; no request sent.'
     exit 2
   fi
 done
 printf '%s\n' 'Receiver: webhook.site (empty POST)'
-if status=$(curl -q --proto '=https' --silent --max-time 10 --user-agent '' \
+if status=$(curl -q --proto '=https' --silent --max-time 60 --user-agent '' \
   --output /dev/null --write-out '%{http_code}' --data-raw '' -- "$receiver"); then
   printf 'HTTP %s\n' "$status"
   case "$status" in 2[0-9][0-9]) exit 0 ;; esac

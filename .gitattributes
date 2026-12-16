@@ -1,0 +1,2 @@
+# Skrypty powłoki muszą mieć LF także po klonowaniu na Windowsie (core.autocrlf=true).
+*.sh text eol=lf
