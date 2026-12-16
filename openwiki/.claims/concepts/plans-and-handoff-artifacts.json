@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ff5bc663833069c4f26bb7080f8aedd23e8d70ab1d628af43d9c48c809c5f071",
+  "claims": [
+    {
+      "id": "claim_ba5401f6731b47768304c3c86b9820e4",
+      "statement": "Each ticket can produce three files in the root .plans/ directory: <ID>.md written by rez-plan (overwritten on rerun), <ID>-review.md written by rez-plan-review, and <ID>-impl-review.md written by rez-implementation-review.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4539de06f764fd1834e6864aaad0774",
+      "statement": "Files in .plans/ are written in English while tickets stay in Polish; rez-plan asks for the plan in English even when the ticket is Polish, and the root AGENTS.md states the same convention.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:83e7f4b0a8fd17c70d1d2a0d2c8e5c0142a1823ec6b93b5fac3edd7d43c5492d"
+        },
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfa197f2a6aa47b7b0a6a4aef79b0222",
+      "statement": "rez-delivery uses the existing files in .plans/ as its resume state: a missing <ID>.md starts at planning, an unapproved plan starts at plan review, and an approved plan starts at implementation; it stops after plan review for user approval and does not write .plans/ files itself.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa29309b19d74fe79de7efdeaec0882a",
+      "statement": "The plan review verdict is 'ready' or 'changes needed', and the implementation review verdict is 'approve', 'changes needed' or 'reject'; a plan review is 'changes needed' whenever it has at least one critical or major finding.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
+    },
+    {
+      "id": "claim_c561e39dc4124e419e0a736eebd6ac63",
+      "statement": "The app-check detect job sets plans=true for any changed .plans/*.md path, and the plan-review job runs when plans is true without a same-repository condition of its own; the review script then reviews only ticket-shaped plan files matching ^\\.plans/([A-Za-z]{1,6}-?\\d{1,5})\\.md$, skipping review files, README and plans deleted in the pull request.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L51-L55",
+          "version": "repo-lines-v1:sha256:a80638f89c43109087084779f1f2210c28a763669ebe3f0cdfcc0106afd0fd02:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJjNGNiOGU1YzkyZjQzOWYxZDJkZDc3MjNiMzJjNTNjYmZmZGI3ZGNlY2I1MjczYzRjZDNmNGNhNDgwNDU3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY2NDFhNzljMWMzYmFmZTI3MzI1YTViYTZjNWY4OTYyYTA3YjU4N2ExZjIyOTNjZTJkYjc0ZTdkMTYyNzQ5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdmY2NlY2YxY2I4OGM2NzhkYzdjZTk2NzZmMTk0OTQ4NWFiMTFhODZiOGYxNzRiNDBiN2E2Y2RmZmNiZGM5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L127-L133",
+          "version": "repo-lines-v1:sha256:37cd5cae19e3f08ec56093538bf3accc4b74d5b75ddc339c4491e9898b723171:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhmNzM2MTFmY2QxZWE2ZjhhMDQxNWZlMTk1MWVkZmRkZDY5OWU2MmY1NThjYzFmNTc0NGMwNTlhYmVhMDBlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBmZTY4YjVmNjZkZmM3YWRkZjE0Mzg2YWM2MTYzMDcwYWVhMjc1ZjgyYzA1ODM2ZThiYjI4NjVmNTY4YmMwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTExYWNkZDRkMDQ5YzJlNDg2OWU0YzRhNDI1ZTAwYjQwZmRiZThiMWY5NGM2NjQyZjAzODRhY2MyOWRmZjRmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0YTc3ZjdhOTQyOTM2NDRkZjZmZjFhOTZiZWEyMWNmMmE0OTkyNDQ0ZDk2MzczNGU5ZDFjYmNlOTVmNmU1OCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L25-L25",
+          "version": "repo-lines-v1:sha256:e83b933b1c374043bcb50de9cd1d8f4bec7119b6cb54992e4a2f84e87df669e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzYjkzM2IxYzM3NDA0M2JjYjUwZGU5Y2QxZDhmNGJlYzcxMTliNmNiNTQ5OTJlNGEyZjg0ZTg3ZGY2NjllMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzYjkzM2IxYzM3NDA0M2JjYjUwZGU5Y2QxZDhmNGJlYzcxMTliNmNiNTQ5OTJlNGEyZjg0ZTg3ZGY2NjllMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQxYjFlNTdlMjBiNTRkZTZiZGRkMzIxMDQ0MzE2ZjFkZjI1ZmM5MWU3ZTgxMjQ5NDJhMDNmMjhjNzg3MzBiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQzZGUxMGEyMjRiNGYwY2M0MGVmZmI5NWI4ODMyZTMxNDE4NDYzZmM5MTEwMDdiODA1OTU0ZDQ0ZmQ5OTA4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_99c5d29ddd9a442e939ecea1841c38e0",
+      "statement": "The impl-review CI job runs only when detect sets app=true because the pull request changes a path under app/; it has no same-repository condition of its own, it reviews the whole base...head diff rather than only app/ files, and it does not run on .plans/ changes alone.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L89-L89",
+          "version": "repo-lines-v1:sha256:2b906b71d756d5a0d642cc53302484219771575fd8b3a62b6cca3d341cf3ddd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5MDZiNzFkNzU2ZDVhMGQ2NDJjYzUzMzAyNDg0MjE5NzcxNTc1ZmQ4YjNhNjJiNmNjYTNkMzQxY2YzZGRkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5MDZiNzFkNzU2ZDVhMGQ2NDJjYzUzMzAyNDg0MjE5NzcxNTc1ZmQ4YjNhNjJiNmNjYTNkMzQxY2YzZGRkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA5ZmY1NjRmNWYyMzMwOTg5ZjhkMWQyZmI4MWJjMzJiOTVlOTFmMDkxNjY1NjgyYjg4ZjkxYTJkYWVkZDdmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhMTljNTgxYTM4NTQ3MzUwN2E2YTllYTQ2NGIzOTc4N2JlMDgyNDQ1ODFiYjc1M2ZiN2I0MGNkZjFkYmE2NCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L136-L152",
+          "version": "repo-lines-v1:sha256:8b8df22c32e211d552c9ea49c1b45795d78ba19cd1ae7a3cc294bfcb497f85ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDYzZDk2YzM0YWI3ODRhYTQzMmI3NzgyYTk4YzU5N2MwOTg3YzY2NzNmNmUyZWEwYmFkMWRlNjNiYmIwNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjE5MjAwOGNhYTU3MjJiMGI1NzM4Mjc2NWNjMDNkZmQxYzQyMTViYWUyMDc4OTU0YjA1OGIzNjQ2ZjcyM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YmNlODEyNzA5ZWYxMjI3ZWM3ZDdlOGNlOTRmMzdmNTUzMDVkY2U4MDllNGVkZTk4MDI0YWUxOWU3YjgzN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de1bc3dc9d2348e6a33179ea77ae023a",
+      "statement": "The CI implementation review takes its ticket from the first changed plan file, otherwise from the head branch name, otherwise from the PR title, using the ticket pattern and upper-casing the result; the prompt mentions the plan only when .plans/<ID>.md exists in the pull request.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L146-L150",
+          "version": "repo-lines-v1:sha256:98c0cfd785aff33705231aae87a12010f7e7d977c207a254e749aa795425be8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzMTExMzllYjA5OGViNWQyZmRkZmQxZDZiNmZkOWZlMGM4YWUwZWMyNTU5NzZmY2ExNjZkZjQ5ZTM4NGQ2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhN2E4OGNmNTMxZDI4ZTU5YTkzNzU3Mjc0NjJmMDg5YzcyNjM2MzM4NGNmMGQ5ODQxN2JmMGNlMzE2ZWJlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTRlMGI4NzdjY2MxMTEyZmViN2Q3OWFjODY3Y2I4Yjg5YTk3YmU2ZGU3NjJmZDIzMDNiMmIxNmJjOGNkODUwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTI0ZjUwN2Y3MTEwZTkzZDgxNjI2ZmM5N2ZiZjRhZjdkMGJmZGJkZmVhZmQ1MWNjNjQ3ZjNlNDU3OWZjZmZiYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1b43b8992bd4f65938cc3a3661c4f70",
+      "statement": "CI plan and implementation reviews read the plan and ticket from the pull-request checkout while the skills, prompts and scripts come from the base commit, and the review copy removes .git, node_modules, .claude, .github and .mcp.json before the agent runs, so plan content is treated as data.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L40-L50",
+          "version": "repo-lines-v1:sha256:9168d908ea01d6979056e2e5c085cb0d3fc61a0c9b2d59a7f67283e56f00b716:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZGY1MzBmZTRiMzdhMjZjNmUzYjVjYzcwZWI1NjU5Njc0Mjc2ZWUzNDM3OGQzMjI2NTRiZDhiNTc0ZWMxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOTc4OTBlNmUwMmY1NmVlM2M2YTkwODdiZGRkYjAzODU3NWJjOWJkYzVlM2Q5MmMzN2FmYjNkMjM5YzdkY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YzBhM2E2YjA1MDg2YTJiOGM0ZjYxZWEwZjcyOTAwMTc5ODg2N2FhZmQ1YjkxMjA1MThhNmI4ZDE4OWQ1NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNzAyYTMyNDdlYmIyM2ZiOTA3ZjcwMDFkM2E2NjMzZTY0NzFkYTkyYTExZWQzMzQyNjIyOWE4NTNmNDQ0OWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7784e9d3b9c49d998fa1cc5ac2a0475",
+      "statement": "CI review agents have read-only tools (Read, Grep, Glob), are instructed not to write a review file, and return their result as JSON matching the schema; the workflow uploads it as the plan-review or impl-review artifact with 7-day retention, so CI never creates .plans/ review files.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L80-L96",
+          "version": "repo-lines-v1:sha256:285cff35d51765f80d48d7b09a622d08567e165bd4186b2e86e8e46563d5cfe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZjYyNjRmMmJhZDljYTcxMjZjYWJkM2JjMGVjZTE4YzFiMjI4MTFiOThjNGJlYWVhODEyZTNmMDYxNWJlZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNDFhOWM5MTgxYjQwN2MzZDc0NzQ3MTU0M2ZlYTZhNmJlYmJjYThhMzE4OWQ5MzRhZjZhM2UyMzZlZWU2MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3Y2I0YWQwNTkxZTA2YmY4ODQ3YzllZjFkNWIyOWMwMzE1YzI2OTYxNGYzNWI3ZTY3MDgxMDU5ZWMyNDQ0ZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a0875583322423a987fb0905e56bcbe",
+      "statement": "The ticket is located in the review copy by searching for <ID>.md while skipping .plans/, node_modules/, .git and symbolic links; if the ticket is missing, the CI review still runs and records ticketFound as false.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L129-L133",
+          "version": "repo-lines-v1:sha256:796252e615bca09e6f0592f9eb571f04f253fb29e65e436ebb49c7e1975a29d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZiM2U5NWI3OTNjOWIyZWU4M2UyNTBlYTQ2OGFiZmMwZWNlZGY0NGI2ZmQ3OGY4MTc4MjJmNzg1YzNlNjhkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBmZTY4YjVmNjZkZmM3YWRkZjE0Mzg2YWM2MTYzMDcwYWVhMjc1ZjgyYzA1ODM2ZThiYjI4NjVmNTY4YmMwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjE4ODdkZjgyYjY5YzI4MzRkOTkzYzI1MmFkZDRiY2ZmNWNjMThkOGZiMThlNzc3NjNkMGY5Y2FiMjIwZTUzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0YTc3ZjdhOTQyOTM2NDRkZjZmZjFhOTZiZWEyMWNmMmE0OTkyNDQ0ZDk2MzczNGU5ZDFjYmNlOTVmNmU1OCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L56-L72",
+          "version": "repo-lines-v1:sha256:0a60c3179e84e1215c50e53078d8b46a3b56fdebc988ecbfaeb4ab95446da8ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NTEyNTE0MGFjYmZkMjg1ODg5MzJkMTNkMjQ4ZjU1YmQ1YmNiYzc2ZDNiYTVhNTcwZWEzNTg4ODJjNWU3NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDM5ODI3OTM0YTIzODhlMTJjYWExNWJlYTQwNTE3ZTkxYTZlYjU2YTk1NWYzYWViZTg3NDZhYmFkM2Y2NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMzQxNDU1OTA0NTRkNmViNWJhYmQ2NGJjYWQxNjc5OGZlMjA0ZjgxYjAxOTNhMWQ3N2U4MDg5NDIxOWFmZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4ODE5NzE0YmU2MDhiZTZkYjBlOGM4MTEyMjk3NTY5MmU1Y2UzZDQxYzU1ZTJmYTdiNTUzOWJjMDQzYjQyNjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af32d5e518d5475daabf22d6c05c64c5",
+      "statement": "The implementation review in CI receives the PR diff as changes.diff in the review copy, truncated at 150,000 characters with a visible truncation note.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2f7d7b3fbe14b6dab37f7bb611f7de3",
+      "statement": "app/AGENTS.md names additional .plans/ files (<KEY>-changes.md and <KEY>-clarifications.md, with specific sections) and a .knowledge/ directory, but no rez-* skill or CI script in this repository reads or writes those names.",
+      "evidence": [
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3b591b2013c4324ab858a28485601fe",
+      "statement": "A test checks that a plan review in a copy of a pull request reviews only .plans/REZ-101.md and not REZ-101-review.md, includes the ticket path in the prompt, and replaces the PR's .claude settings with deny rules.",
+      "evidence": [
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L118-L154",
+          "version": "repo-lines-v1:sha256:4019e82765c549e730fe9ad308983be7ea0ad6903c9b037aacb89f2667d96638:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YTcxZTlmNmQwODk1ODY4MDVmOWRmZjBkOTg0ZDhlZDliMDkxMmVlM2EzYWY4MmY5MmU5YWIzZjM3ZDZlNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjN2JlMTA5MmE1ZTk0NDU1ODVhZjFkNzE2YTAwMDRkYWIxMTY0Mzg0ODRlMjFhYmMzMzE1YjJkYjU3NTY5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NTU2YTg0NjMwZWFhMDY5ZTIzNWM0NzZhYWY4NWNmNGI5NDA1MTFhMzc0ZjEwN2Y2NmZiMzQ5OGZkNDQwOTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36649202a61446f38fdad338ced6c37e",
+      "statement": "app-check's detect job is skipped only for pull requests whose head comes from the same repository on the openwiki/update branch; the workflow otherwise does not restrict app-check to same-repository pull requests, so fork pull requests that change app/ or .plans/ also start the review jobs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L28-L31",
+          "version": "repo-lines-v1:sha256:ecd65b62ff5e246e21de0ba351c5903a409eb532d4c51d4d3b7e6a951d62852c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkODAxNTRlZDQyZmM1Yzc3OWIxMzMxNTc4YjU4Yjg5YzgwMWVhY2U3NGYyNGNkNDhlYjRhMjM1Nzk0MGE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzNzMzNGFlYzBkY2IyNGU0MGUzYzIwZGMwOWQ1OWFmNjc0M2QwMjdkYmZmNTBjMWFjYTA4OTc0NzExNzY3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY0MDgxODY3YmY3NjliMDlmOGJkNTYyZjg1YzZlYTljMDBiZjRjOTM5ODYwZjA3YTJlYzIxNGJkZjczODNjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM2NmQ4YWYwMGNlNzA4OGVlNzAxNzM4MTQ4OWU3MmIzODg0MmFkMmZlN2MwYzQ4YjJhZDI4Y2VhZGJhMWExYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

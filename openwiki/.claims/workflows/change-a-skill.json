@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b677f6962dbecdd773ed3bed3998a0affe175fb2d29a7b47ccb2b480dc891cc0",
+  "claims": [
+    {
+      "id": "claim_e168b84878324c589f6b74d26acc8f15",
+      "statement": "skill-check has no same-repository guard: detect, lint, security, eval and report run for a PR that changes a skill regardless of whether the PR head is a fork. The only repository-identity condition in the workflow is the skip for a same-repository PR whose head branch is openwiki/update, and the gate job uses the same condition.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:4b5589305c90331cecde06da9fc63593fc86c3d1eb85e0b107e64d397330cb70"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a447bc2b7c748ee96ed849c29c8c75b",
+      "statement": "changed-skills.mjs selects only directories matching plugins/<plugin>/skills/<name> that contain changes in the PR diff; a PR that touches no skill directory yields count 0, skips lint, security and eval, and the gate passes.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_e49bac8fce3747b18a0c79142517e457",
+      "statement": "lint-skill.mjs is the free, model-free local check: it prints pass, warn or block per skill and exits with code 1 when any skill has a block finding, while warnings do not fail the run.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_3603ce14a4294f1ab7298c7e0270922b",
+      "statement": "In CI the lint job runs the trusted base-commit copy of lint-skill.mjs against the PR's skill directories, so a PR cannot relax the rules that judge it; a local lint run uses the script from the author's branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_de749f67c3cf49d088f082a0fcba1c8a",
+      "statement": "The SKILL.md contract enforced by lint: frontmatter name must equal the directory name and match lowercase-hyphen format, description is required and at most 1024 characters (under 40 characters only warns), hooks are blocked, unrestricted Bash in allowed-tools is blocked, and the file must not exceed 500 lines.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/skill.mjs",
+          "version": "repo-file-v1:sha256:99698d21b3110d50b5d37bf03e41bdcf00b05546451d68896ef62be8a5a91f8d"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_edbf2857faf54886b1d63e189a8ce387",
+      "statement": "The evals/cases.yaml contract enforced by lint requires 2 to 3 cases, each with a unique lowercase id, a fixture, a prompt and a non-empty rubric; output must be @diff or a relative path without leading slash or '..'; and only the check types contains, not_contains, regex and max_chars are accepted.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/skill.mjs",
+          "version": "repo-file-v1:sha256:99698d21b3110d50b5d37bf03e41bdcf00b05546451d68896ef62be8a5a91f8d"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae256a9df7e14c9c8a301e6afdddb957",
+      "statement": "Skill directories may not contain a .claude directory, symbolic links, executable files, script files (for example .sh, .py, .js, .ts), or hook files. Content risk patterns such as curl, wget, .env references, SSH or AWS credential paths and rm -rf block in any non-eval text file (.md, .yaml, .yml, .txt, .json) of the skill, are downgraded to warnings inside evals/, and URLs whose host is not on the allowlist are blocked in the same way.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_e176c6714449453f9e887f55afc0f82d",
+      "statement": "The gate job decides the PR result from detect, lint and security only: it fails when detect did not succeed, when changed skills exist and lint or security did not succeed, and it passes when no skill changed. It runs under if always so a skipped gate cannot count as green, and eval and report results are not inputs to it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2fbf3efeb424a65884dd9408d18d360",
+      "statement": "The README states that the eval result is information for the author and reviewer and not a merge condition, and CODEOWNERS requires owner review for changes under .github/, scripts/, prompts/, schemas/, fixtures/ and package.json.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS",
+          "version": "repo-file-v1:sha256:57b166b1340a64465f5fe1f33faa4806326f832c09e9818f362a4d7e739881e6"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+        }
+      ]
+    },
+    {
+      "id": "claim_feee191dfc27489498e9a9ab6985796f",
+      "statement": "security-review.mjs runs one model review per skill with only Read, Grep and Glob tools, a default budget of 0.3 USD (SECURITY_BUDGET_USD) and a 180-second timeout. A block or error verdict makes the process exit with code 1, a missing verdict is recorded as error, and an error is never treated as a pass.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_94167df25e224b1589ae0c5b8e19bd0d",
+      "statement": "The security job runs for every PR that changes a skill on each opened, synchronize and reopened event, with no label or repository condition, so every such push costs one security model call per changed skill.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_985181b092bc4443bc3cef589431625f",
+      "statement": "The eval job runs in every workflow run where detect succeeded and changed skills exist, without a run-eval label or same-repository condition; its model step runs only when the security job succeeded.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_c19df0c92eb74150b703d57037ddf73a",
+      "statement": "run-eval.mjs chooses the baseline mode when the skill's SKILL.md exists in the base checkout (trusted) and the without-skill mode otherwise; the candidate is always read from the PR checkout and the baseline from the base commit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc34c2dd9ade444aae0f9e7560eb33da",
+      "statement": "Eval cost is bounded per run-eval invocation, which is one process per changed skill: EVAL_CASE_BUDGET_USD (default 0.5 USD per agent run), a fixed 0.20 USD judge cap per case, and EVAL_BUDGET_USD (default 2 USD, set from a repository variable in CI) checked between cases within that process, so a case that has started can finish above the total and later cases of that skill are recorded as skipped_budget.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_af22cb1900ea43a1856ec8ff4ff31ae9",
+      "statement": "Eval isolation: the candidate and reference workspaces copy the fixture and the skill but never the skill's evals directory or any .claude directory, and the agent may use only Skill, Read, Grep, Glob, Write and Edit, so the model cannot read its rubric.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_537d4d85b6444578be487642b74fd4b5",
+      "statement": "A case score is deterministic check passes plus judge rubric points; the judge compares the two answers blind with the candidate placed at random as A or B, and each variant's rubric points are summed from per-criterion points clamped to 0 to 2.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f40e0ec7e444d30972b25d8a3c87681",
+      "statement": "A candidate that does not load its own skill (no Skill tool call matching the skill name) receives the skill_not_invoked status, which the report flags with advice to fix the skill description, and such cases are excluded from totals.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_30229ef93f7849f7b4a96b5388607ad3",
+      "statement": "report.mjs maintains a single PR comment identified by a bot-written marker; its eval section shows per-case status, reference and candidate scores, costs and durations, and adds warnings when evals/cases.yaml changed, when a skill was not invoked, and a footer that one run per variant can be noise.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7777761ccc24d209a99811b23ac6180",
+      "statement": "The skill-check concurrency group is per PR number with cancel-in-progress enabled, so a new push cancels the in-flight run for the same PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_94c596e2d6854ed9934b0d694e992398",
+      "statement": "Local npm scripts separate free checks from paid ones: npm run lint lints all plugin skills and npm test runs the script tests without a model, while security review, eval and the leak probe are run by hand as node scripts or the test:leak script and call a model.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6a1445ce0db4584a481492eb5fbcc2e",
+      "statement": "The skill-check workflow runs on pull_request_target for PRs to main on opened, synchronize and reopened events only, with no labeled trigger. No job reads or removes the run-eval label, so the pushes alone decide whether the security and eval steps run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_80890a6f137649a5b875a53d106885a8",
+      "statement": "The eval job runs one run-eval process per changed skill in sequence; if one skill's eval exits with an error, the job only emits a warning and continues with the remaining skills, and --baseline is passed only when the base checkout contains that skill's SKILL.md.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc04e56be65b4d95a4ba2fb7e45f2325",
+      "statement": "The report job runs when detect succeeded and changed skills exist, whatever the lint, security and eval results and whether the PR is from a fork. It posts or updates the single PR comment and uploads metrics.json, and it does not remove any label.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2a1ed4bf86e4bd09ca34d9454a20bdc",
+      "statement": "Skill selection is derived from changed file paths: any changed file under plugins/<plugin>/skills/<name>/ selects that skill, changes outside skill directories select none, and skill paths are restricted to lowercase letters, digits and hyphens before they reach workflow commands.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8aacf65ecf54af084476a8da2691b50",
+      "statement": "The report builds the eval section only from the current run's eval results and does not carry over an earlier comment's eval section; the eval columns are labelled Przed (main) and Po (PR) in baseline mode and Bez skilla and Ze skillem for a new skill.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8516a77407f4569a7a99e21ddaa327d",
+      "statement": "npm run lint runs scripts/lint-skill.mjs over every directory under plugins/rezerwo-skills/skills/*, and the linter performs only static checks with no network access and no secrets.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_f95c5eb599cd4fdba10f382d5ac4e732",
+      "statement": "security-review.mjs copies the skill with only symbolic links excluded, so the copy does not remove a .claude directory. In CI the lint job blocks any .claude directory, and because the security job needs lint, a failing lint job skips the security job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_0637159e0d764d3aa69ac90686031f91",
+      "statement": "The security and eval model steps receive ANTHROPIC_API_KEY from repository secrets in a workflow triggered by pull_request_target, so the key is passed to these steps for PRs from forks as well as for same-repository PRs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_90a344c0b747415a8f50cd91e2ea5bad",
+      "statement": "eval-preflight.mjs runs in the eval job before any model call and without secrets. It rejects a skill whose files include symbolic links, hidden path components, non-Markdown or non-YAML files, executable files, Claude configuration files or dynamic-command syntax, or whose SKILL.md frontmatter has fields other than name, description and allowed-tools. It writes the reasons to eval-errors.txt, and the report shows them instead of eval results.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/eval-preflight.mjs",
+          "version": "repo-file-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

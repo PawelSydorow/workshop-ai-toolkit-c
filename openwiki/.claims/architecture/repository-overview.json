@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0a907eb18be8bff6e5b14357a2e7c3049a0662580e9e99225acba4ff6eabf7ac",
+  "claims": [
+    {
+      "id": "claim_aa6c5a915c1e49fba25b324a6c18e7f6",
+      "statement": "The repository hosts a shared Claude Code skills plugin (rezerwo-skills) under plugins/rezerwo-skills/skills, CI workflows and Node 22 ESM scripts, prompts and JSON schemas for model steps, a .plans/ directory for ticket artifacts, and the practice application under app/; fixtures/, demo/, node_modules/ and test/ are outside the documented scope.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L20",
+          "version": "repo-lines-v1:sha256:7b60ba942e1572542f8f87ddf0fbc4de6fd8a83bee4b4d7dc288b62007621a35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTAyZDE4MTMzMGFkYWYyNTZkY2NkYzUwMGVkYjYyZWFlMjk4OGQ4Yzk1ZWM5MDE3OTcyOGZhYTExM2QwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZGE1M2RhYjg3YzI2Y2U1MzMyNWExY2IwYmYzZmU2ZjJlYjBjZGIwZjdmNmZkNWZlZDk3MzY5YzUwOWYyYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMzcwNmUyNmFlNjJjYzA3ZDA0ZGNhZGUyM2IwODliNDVmZDJiNDljMjgyMjM5ZWI0YjY5MTUxNmEwZTE0ZDAifQ"
+        },
+        {
+          "resource": "repo://README.md#L1-L15",
+          "version": "repo-lines-v1:sha256:01af49479687eb9c58f3ecaec14c0f49516410d0e2d40f9fa2496daba9e33957:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YWE5Y2IwMjAzMGVmZTkxOTlhYjc4Y2Y5MmE3MmRkZGFjNGUwNmNhNWYxZGU5NDQwZDlkNDc1ODU0MDQxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMGQzYTQwNzlhOGZkNTM4YzFiZGFhYmRlZjhiOWM5NmU0YjhhZjk0OGEwN2QxODlmN2QxNzZlOTgxYjcxMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41f29d0435af4807b73e992f1e4f1c47",
+      "statement": "The plugin is registered by .claude-plugin/marketplace.json with a single plugin entry sourced from ./plugins/rezerwo-skills, and the project .claude/settings.json declares a directory marketplace at \".\" and enables rezerwo-skills@rezerwo-skills.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
+        },
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c53cbf2b1c24a92b07d7e6b01c711cd",
+      "statement": "scripts/lint-skill.mjs enforces the skill contract: name equal to the directory name in lowercase-hyphen form, description of at most 1024 characters, SKILL.md of at most 500 lines, no unrestricted Bash in allowed-tools, no hooks, no .claude/ directory, no scripts or executables, no symlinks, and 2 to 3 eval cases with id, fixture, prompt and rubric.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:ced4cf8c196d1ea139a8aa36a1c4d45f257aa4a55ab8dedb1b290a5b06589dcd"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e5562be8ee94c11aa47834d289ebc79",
+      "statement": "The plugin ships eight skills: the SDLC flow skills rez-plan, rez-plan-review, rez-implement and rez-implementation-review, plus three standalone helper skills (pr-description, tests-from-criteria, decision-record).",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L30",
+          "version": "repo-lines-v1:sha256:7b9a704a6d16dd0bfaeaba5b97fe5f51e846340f607bab889a113a9e5667406c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZDFmMjY1NDdlOTg4MTA0MzVlN2JiZTU1NzgzZjM1OThiN2Y1N2M4MzEzYzBkYzg2MDYxMTMyYTNhOWJkYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NjQ3OTBlNDc2YzJiMDNmNTJlNWMzMDIzZjIxYWJiYjdmMzU1N2VlNjA2OGUwNjc3MDI1ZmVmMTVjOWE0YTIifQ"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs",
+          "version": "repo-file-v1:sha256:ced4cf8c196d1ea139a8aa36a1c4d45f257aa4a55ab8dedb1b290a5b06589dcd"
+        }
+      ]
+    },
+    {
+      "id": "claim_2107651aafc84efc965c70236aabc7c0",
+      "statement": "skill-check runs on pull_request_target to main with a path filter that excludes only openwiki/** except openwiki/INSTRUCTIONS.md. detect checks out the PR head and the base and lists changed skill directories with changed-skills.mjs; lint and security run for those skills when any skill changed; eval runs after security succeeds; report posts or updates one PR comment, uploads metrics.json and sends metrics to Langfuse.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_953c9245fbab42bbbc19c925dec7fdfe",
+      "statement": "The gate job of skill-check decides the outcome: it fails when detect did not succeed, and when skills changed it fails when lint or security did not succeed; it passes when no skill changed, and eval results do not affect it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fcaace6606647c3bbfd179b1723ca6a",
+      "statement": "CI checks take scripts, prompts, schemas and the review skill bodies from a trusted checkout of the base commit, while PR content is only read or copied as data or used as the object under test in eval; ANTHROPIC_API_KEY is injected only into model steps (skill-check security and eval, and app-check plan and implementation reviews).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_157bebc249724adb8a1c9e323b00c1af",
+      "statement": "app-check runs on pull_request_target for PRs touching app/** or .plans/**. plan-review runs when a top-level .plans/*.md file changed and agent-review reviews only ticket-shaped plan files; impl-review runs when app/ changed, with no same-repository condition; the report job waits up to about 21 minutes for the separate app-build conclusion via the GitHub API and posts one app-check comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d954c9b2645486d9b89a07e73a0e74e",
+      "statement": "Agent reviews run claude -p with read-only tools (Read, Grep, Glob), --bare mode, and a copied PR workspace from which .claude, .github and .mcp.json are removed, with deny rules for secrets and checkout directories; the review skill body is appended as a system prompt from the base checkout.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe3793d0095f43739fde9b12dc6f14ed",
+      "statement": "run-eval.mjs evaluates each case in a candidate variant and a reference variant (the base skill as baseline, or no skill for new skills), scores deterministic checks, asks a judge with randomized A/B order to award 0 to 2 points per rubric criterion, and copies the skill without its evals/ directory so the model cannot see the rubric.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/judge.md",
+          "version": "repo-file-v1:sha256:e1e0b55e962a1dcce4bede3bb0beb26e2dc708a8db621a0057fda05bef2ca1b0"
+        },
+        {
+          "resource": "repo://schemas/judge-verdict.json",
+          "version": "repo-file-v1:sha256:55cb1ddf5b733728f5b46fcede7d0e565ebd524b4ceb71a94fae5e1c5529e08b"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_31e429d2f0154219a10485c550579991",
+      "statement": "Model budgets are passed to each call as --max-budget-usd: security review defaults to 0.3 USD (SECURITY_BUDGET_USD), each eval variant run to 0.5 USD (EVAL_CASE_BUDGET_USD), agent reviews to 0.5 USD (REVIEW_BUDGET_USD), and judge calls use a fixed 0.2 USD; run-eval keeps a total of EVAL_BUDGET_USD (default 2) per process, checked before each case, so an exhausted total marks remaining cases skipped_budget.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_b31daca01cb44b83b057dc7a21c6d9be",
+      "statement": "Prompts and schemas are paired: prompts/security-review.md with schemas/security-verdict.json (pass, warn, block with five finding categories), prompts/judge.md with schemas/judge-verdict.json, and prompts/agent-review-ci.md with schemas/review-verdict.json (approve, changes, reject with critical, major and minor findings); schemas/metrics.json describes the metrics artifact.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://prompts/judge.md",
+          "version": "repo-file-v1:sha256:e1e0b55e962a1dcce4bede3bb0beb26e2dc708a8db621a0057fda05bef2ca1b0"
+        },
+        {
+          "resource": "repo://prompts/security-review.md",
+          "version": "repo-file-v1:sha256:8c3d9679222dca557a79280433109425bb99c5a156f471dbd53d86ece5fb19b5"
+        },
+        {
+          "resource": "repo://schemas/judge-verdict.json",
+          "version": "repo-file-v1:sha256:55cb1ddf5b733728f5b46fcede7d0e565ebd524b4ceb71a94fae5e1c5529e08b"
+        },
+        {
+          "resource": "repo://schemas/metrics.json",
+          "version": "repo-file-v1:sha256:ccf0c2e808a50535d5045710d0bd5a67ce6de2276a9b0106d7a190e872608ad0"
+        },
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        },
+        {
+          "resource": "repo://schemas/security-verdict.json",
+          "version": "repo-file-v1:sha256:e73239870a4bfa301333584a566af68f823a6a860bf771c145d68e9d74981626"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4beaa75ff2147ac84dafbc4d4c5eecd",
+      "statement": "Reports are built by scripts/report.mjs and scripts/app-report.mjs and posted through a single bot comment located by an HTML marker; untrusted text is sanitized by safe() and API keys are masked by redact() before posting.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        },
+        {
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_33ab212d630a49a39cc5e383e3443fd9",
+      "statement": "to-langfuse.mjs exports one OTLP trace per workflow run with a generation per model call when LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set, and exits successfully without sending when they are not; the langfuse-pr-closed workflow writes a merged score (1 or 0) onto the traces of the closed PR's skill-check and app-check runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_333d02b45d194795805e7029804cfcba",
+      "statement": "The openwiki workflow runs on every push to main and on manual dispatch. A changes job sets generate for any path outside openwiki/ or for openwiki/INSTRUCTIONS.md, and publish for other openwiki/ paths. On main, generation opens or updates a PR from branch openwiki/update (closing it when there is no content change) instead of committing to main, and publishing exports the main wiki to GitHub Pages. No daily openwiki-update workflow exists.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bb24954860e4bbab4901f6115c0961b",
+      "statement": "Plans and reviews live in the repository-root .plans/ directory as <TICKET>.md, <TICKET>-review.md and <TICKET>-impl-review.md, written in English while tickets remain in Polish; agent-review.mjs picks up only ticket-shaped plan names (.plans/<ID>.md), so -review files are not reviewed as plans.",
+      "evidence": [
+        {
+          "resource": "repo://.plans/.gitkeep",
+          "version": "repo-file-v1:sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "resource": "repo://AGENTS.md#L5-L12",
+          "version": "repo-lines-v1:sha256:db8312db297b5102e332ad25bfe510c88e9f3acaffc9a88fbded523b1ced9029:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk4ODhjODMxOTZkOGI3MWQ1OTBlZGRmYzhmNjc1NDNjM2E1ZjI0ZTcxMDJjY2U3NzBhYTAzYTNjOWI0ZDgzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBjMGFjN2IxZjM4NDUxYWEyNjZlMDg1NTc5Nzk5ZWFhZDkyYWI0YmZmNWM1MzNjMmU3YTE1MGZmZWYyYmNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDIwYjk1MmQ1MTgxNmNmNmZlMWY0OWIwNjllNmFjMDE5ZTYyNWZhMTg0MzFiNTg2NDU4NGFmMDUxZjFkN2MzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAyODE1NDU1OTQwMjFkYjFjYjI3NDdjZDJiY2MxYTRiOWNkN2U3M2U0YzUzOGRlMThmN2Q0MTcwNTVlZjYxOSJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4de6d74d3234baab73476ad411af552",
+      "statement": "The .github/CODEOWNERS file assigns @matwiatrzyk and @jploskonka to .github/, .claude/, app/.claude/, scripts/, prompts/, schemas/, fixtures/, package.json and package-lock.json; .plans/, plugins/ skills and app/ outside app/.claude/ have no code owner in that file.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS",
+          "version": "repo-file-v1:sha256:57b166b1340a64465f5fe1f33faa4806326f832c09e9818f362a4d7e739881e6"
+        },
+        {
+          "resource": "repo://AGENTS.md#L30-L40",
+          "version": "repo-lines-v1:sha256:97c5a82af7acd7d620b50b145c62061958dc389cdf63851a5108faebde282eab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MjU5NjgzMjRkOTQyMzNmYzZiNThkMGEzM2Y1MTE5NDE3NzcyZGQ2MzEyZDFjNmUwMTNiYTdiNmYxZjhmZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMTRiZmRjZjM3YTlhNDBkNGVjYzFiMDVkMDc4ZjdjNWYxZjAzZmVmZGI5ZTI1ZTUwMzk5ZGVhNmU1MGI0MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhOWJjMGUxN2E0YmJmODgyMTIxYjlmNDE2MmU0MDY1OThmZGI2ZmYyMDgwZjk1OWExOGNlZGRjZGRmYWFmYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTBhODc1ZGM5MDczNzRhNzcwZjYyNGQ4MDljNjQ5YWU1NjVjZWYyNTQwNzkzMzJhMDI0ZDRlZjUxYzNkNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5833e888c930480fadf846c5632c3385",
+      "statement": "The Node package is ESM targeting Node 22 or later with a single runtime dependency, yaml. npm run lint runs lint-skill over all plugin skills, npm test runs the Node test runner without calling a model, and npm run test:leak runs a model-calling probe that is kept out of npm test.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2bcd68bf2ed47ea88585494b0177978",
+      "statement": "The root .claude/settings.json denies agent reads of .env, app/.env, app/.env.local, app/prod.db and ~/.env files, requires confirmation for git push, and registers PreToolUse hooks from app/.claude/hooks for Bash and PowerShell calls.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        }
+      ]
+    },
+    {
+      "id": "claim_7674f66f9a17462a83c150a4efe77b22",
+      "statement": "The app/ area is the Rezerwo practice application with a .NET 10 api/ and a Next.js web/ frontend, its own AGENTS.md and wiki in app/openwiki/, and setup and check scripts; the repository's app-build workflow sets up .NET 10 and runs app/setup.sh and app/check.sh.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        },
+        {
+          "resource": "repo://app/README.md#L1-L12",
+          "version": "repo-lines-v1:sha256:e16fce0c8c7df20eaedcb05e85993e3eb0d2a4f730cd0fdf7b8bcd1e7b6ff618:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMjRiYjczZGRmYjJkYzc4YjY3OGIwOGE3OWI2ODQ2YWFkYmRhMjg3ZGJhZDk3NTFjOWY5NWZhY2EzY2QzZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NTBlMjk1NWQzMDg5YjIwYTlhZGY0Mzg3NjA2YmZkMzQ2YjgzM2VjNThlOWExZWFjMjA1MzgzYTFlOWMwMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83ffe88ac76b4c9b8df1b10768d54c0d",
+      "statement": "The rez-delivery skill runs rez-plan, rez-plan-review, rez-implement, rez-implementation-review and pr-description in order for one ticket, stops for the user's approval after the plan review, and limits git to read-only commands, leaving commits, pushes and PR creation to the user.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e89c8892a5c477a99e0acf05449ebc5",
+      "statement": "scripts/openwiki/ is the dependency of the OpenWiki generator, installed with npm ci --prefix scripts/openwiki by the openwiki workflow; it is not part of the rezerwo-skills plugin, and its Langfuse preload is loaded through NODE_OPTIONS.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        },
+        {
+          "resource": "repo://scripts/openwiki/langfuse-preload.mjs",
+          "version": "repo-file-v1:sha256:04d8b19eaab5533f36a5b339829c518a69539a1da76e0e6edf956d60731624b8"
+        },
+        {
+          "resource": "repo://scripts/openwiki/package.json",
+          "version": "repo-file-v1:sha256:640d1c7e047c33ae7c1dad3fa98536ba2bbf9b6a5f99ebfb14a2a29fbd92dbff"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ecdcfac73b8482695626499468512ff",
+      "statement": "No workflow reads PR labels: the skill-check eval job runs for every run with changed skills and does not wait for a run-eval label, and no workflow step removes a label.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_7524c30d4ec144da9bd2895222e3e81a",
+      "statement": "Neither skill-check nor app-check has a same-repository condition on its security, eval or review steps, and the gate has no fork check; so fork PRs that change skills or app/ reach the model steps that receive ANTHROPIC_API_KEY.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_90a38537e437432c836e658791dd1087",
+      "statement": "The app-build workflow runs on pull requests touching app/**, with contents read permission and no secrets: it checks out the PR head, sets up .NET 10 and Node 22, and runs bash app/setup.sh all and bash app/check.sh all on Linux.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        }
+      ]
+    },
+    {
+      "id": "claim_d654dd0a493546759ca3cb26ffe968c3",
+      "statement": "toolkit-check runs on pull requests to main that touch .github/workflows, scripts, test, or package files; it runs npm ci, npm run lint and npm test, and never calls a model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_74a44a4ac4ae48fb84d25cc2d253dcfe",
+      "statement": "eval-preflight.mjs runs in the skill-check eval job before any model step, without secrets, and rejects skill directories with symlinks, hidden paths, executable or non-Markdown/YAML files, dynamic shell injections, or SKILL.md frontmatter fields other than name, description and allowed-tools; a preflight failure stops the eval step before any model call.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/eval-preflight.mjs",
+          "version": "repo-file-v1:sha256:7780ec18753a03c251d4d31d2cba7a98a35a39fb164d8e374fb3f2f2313fedd5"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca40547b6cd942a4a4c40a805348b67f",
+      "statement": "CODEOWNERS assigns @matwiatrzyk and @jploskonka to .github/, .claude/, app/.claude/, scripts/, prompts/, schemas/, package.json and package-lock.json; plugins/, .plans/ and app/ outside app/.claude/ have no code owner.",
+      "evidence": [
+        {
+          "resource": "repo://.github/CODEOWNERS",
+          "version": "repo-file-v1:sha256:57b166b1340a64465f5fe1f33faa4806326f832c09e9818f362a4d7e739881e6"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

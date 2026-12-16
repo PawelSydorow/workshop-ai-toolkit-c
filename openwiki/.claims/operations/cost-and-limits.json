@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:20e53cd28dbfcfbb534fcf0376f363bd35b27a373f1f24bb677d9b8720b7aa15",
+  "claims": [
+    {
+      "id": "claim_57efdb44859245e59235cfb6b158301e",
+      "statement": "The eval USD total budget defaults to 2 USD and is read from the repository variable EVAL_BUDGET_USD in the skill-check eval step; run-eval.mjs keeps its own counter per process, so the limit applies per changed skill rather than per PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_446eccd5a9ac434181bfea3754f738ec",
+      "statement": "run-eval.mjs checks the total eval budget before each case; once spend reaches the limit, remaining cases are recorded as skipped_budget and budgetExceeded is set, and a case that has already started is not cut short, so the total can exceed the limit by up to one case.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_47855a642e2541f589d79855523a13ed",
+      "statement": "Each eval agent run (candidate and reference) receives the per-case budget EVAL_CASE_BUDGET_USD (default 0.5 USD, set from vars.EVAL_CASE_BUDGET_USD in the skill-check eval step) as --max-budget-usd, and the eval judge call is capped at 0.2 USD with a 120 s timeout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b429e7a9c334541862ef30d05f0d2a7",
+      "statement": "The security review uses SECURITY_BUDGET_USD (default 0.3 USD) and a 180 s timeout per skill; a block or error verdict makes the script exit 1, which fails the security job and therefore the required gate check, and the skill-check workflow does not forward SECURITY_BUDGET_USD or SECURITY_MODEL from repository variables.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ecf31acd25146449e0045027bc0015a",
+      "statement": "The agent review budget REVIEW_BUDGET_USD defaults to 0.5 USD per agent-review call, set from repository variables in both app-check review jobs, and each call has a 600 s timeout; plan review makes one call per changed .plans/<ID>.md file within a single job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_35af92f8ab534608af386fe20f1eea27",
+      "statement": "runClaude defaults to a 300 s timeout, and when it fires it sends SIGTERM without escalation; a run that ends without a result event is reported as isError with subtype no_result, which callers turn into an error verdict or error case status.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2c2d49be367445f9a2313df82d0897e",
+      "statement": "Skill-check job timeouts are detect 5 min, lint 5 min, security 10 min, eval 30 min, report 5 min and gate 2 min; app-check job timeouts are detect 5 min, plan-review 15 min, impl-review 15 min and report 24 min; the separate app-build workflow's build job has a 20 min timeout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ebe21ea12544d5eb6385310e742297c",
+      "statement": "In openwiki.yml the changes job has a 5 minute timeout, the generate job 60 minutes and the pages job 10 minutes; generate runs queue in concurrency group openwiki-generate-<ref> and pages runs in group openwiki-pages, both with cancel-in-progress false. The workflow directory contains no openwiki-update.yml, so no separate update workflow with its own limits exists.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_2db858b8a5f746c38913e4e33b721ec5",
+      "statement": "The implementation review truncates the PR diff to 150 000 characters (MAX_DIFF_CHARS) and appends a truncation marker that tells the reviewer to review only the visible part; the plan review does not apply this cut.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a5e53a0f62546779a1583830d011163",
+      "statement": "The review findings limit of 15 is expressed as maxItems in the review verdict schema and as an instruction in the CI review prompt, but agent-review.mjs does not truncate the findings array, so the limit relies on the structured-output schema.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b68a865fa3414386be8eaf271d3649eb",
+      "statement": "lint-skill.mjs blocks a SKILL.md longer than 500 lines and a description longer than 1024 characters, warns on a description shorter than 40 characters, blocks skills with fewer than 2 or more than 3 eval cases, and only warns on files larger than 200 000 bytes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d289725cd0b49b69f789f360ade6174",
+      "statement": "Default models are claude-sonnet-5-5 for eval candidate runs, the security review and the agent review (EVAL_MODEL, SECURITY_MODEL, REVIEW_MODEL), and claude-haiku-5-5 for the eval judge (EVAL_JUDGE_MODEL); none of these is forwarded from repository variables in the workflows.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b8b4066dc194094886a3f38e65857be",
+      "statement": "The Claude Code CLI is pinned to version 2.1.340 through CLAUDE_CODE_VERSION in the skill-check and app-check workflows, while the OpenWiki workflows do not install Claude Code.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd5367fc5cd94b32afebff1b593fbc47",
+      "statement": "The OpenWiki model is taken from the repository variable OPENWIKI_MODEL_ID with a fallback to claude-haiku-5-5 in openwiki.yml, which is the only OpenWiki workflow in the tree; OPENWIKI_PAGE_CONCURRENCY is set to 8, the maximum the bundled OpenWiki library accepts, while the library default when unset is 1, and values outside 1 to 8 make the run fail.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        },
+        {
+          "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/config/constants.js#L76-L84",
+          "version": "repo-lines-v1:sha256:e43009452325727cc231b825c79c38aa3fcc5f0b793b8e940dc76a51bc6d5ead:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViOWRjMjQ1NDFjYWVkYWE1ZWNiZjc5YWU0YzI0YWI1YThiNjY0MGY1MjcxOGZmNjI5MjNkYzQ2YTI4ZjUzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFjNzU4Njk3MDQ3NDJhMDhkNWNhM2EwOTNmN2ViNTdlOWFiNjFmODEwMDQ2MDMxODJlYjc4MDBlZTBmMzY2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE2NmJkNGVhYmQ3MTBhNDA4MjBiZGE0MzNlY2I1NmE2YjA0ODJiNTFjNjQ0YmE0NTcwOTlhYzUzMDQxMjkwYyJ9"
+        },
+        {
+          "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/config/constants.js#L760-L780",
+          "version": "repo-lines-v1:sha256:86890065e75e74b0b40526c17f039bc1f42e3a0c28257745abb0b223dea4ab9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZDA2YWVmNGE1MDk1YmY4MTZiMGIxYTJlZmU3ZjYxMmM5ZmFlOTBhNGZjZWIxOGE1ZmNjNzg5Njk1ZDhmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZThhZTdiNDcwNmQ3MjFjMjQyNWY3MTQxMTNiOTQyNDczMzcyNzdkYjY4NGRlZjk1ZjBiMzNhYWVhMTc0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYzZkMjg4OTczMjA1YjQ3MmI2ZjM2NTk2MDAxYTU4OGQ0ZjI3NDgzZTU5ZWViOTdlODZjNDQ0OTdlMzcyYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_941b44cf29f74d6683e31f8a48e480ab",
+      "statement": "The skill-check eval job has no run-eval label or same-repository condition: it runs after the security job for any PR with changed skills, its model step runs only when security succeeded, eval step failures emit warnings rather than failing the gate, and no workflow step removes a label.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_221e99cd28174b9cb162d95537c89041",
+      "statement": "lint-skill.mjs does not run its risky-pattern scan or URL-host check on a skill file larger than 200 000 bytes; it emits only a contract-size warning for such a file and skips the rest of the file's checks.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_c36dff9c3ade407588a4e40120bfffcf",
+      "statement": "In openwiki.yml the commit step and the preview-export step are gated only by ref expressions, which still imply success() because they contain no status function, and no workflow in the tree sets continue-on-error; a failed generate job therefore prevents the commit and preview export, leaving main and the published Pages site unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_5872501de07d4f9aa8b5790e855e47d1",
+      "statement": "The app-build workflow runs on pull requests that change app/**, its build job has a 20 minute limit and uses no secrets; the app-check report job polls the app-build run conclusion for the PR head SHA up to 125 times, 10 seconds apart (about 21 minutes), and records result=unavailable if none appears.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fb4eaa9117e4dc587c6570dd4ae79dd",
+      "statement": "In openwiki.yml the changes job starts the paid generate job on pushes that change any path outside openwiki/ or openwiki/INSTRUCTIONS.md and on manual workflow_dispatch; pushes that touch only other openwiki/ files skip generation and only publish the Pages site.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4d8cdbcac1e4a18946d635a8887f263",
+      "statement": "OpenWiki generation runs in init mode, which rebuilds the whole wiki, when the workflow_dispatch mode input is init or openwiki/index.md does not exist, and in update mode otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9875acc345844faa35bf7fa49664054",
+      "statement": "The skill-check and app-check workflows share one concurrency group per PR with cancel-in-progress true, so a newer push cancels an in-flight run including its paid steps; skill-check is triggered only by opened, synchronize and reopened events, so adding a label does not re-run it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

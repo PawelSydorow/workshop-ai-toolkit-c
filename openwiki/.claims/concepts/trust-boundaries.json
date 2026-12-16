@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:99482c51705ff8f27261bda7db991fbd635d5705472e2c42baf4c926588d7a59",
+  "claims": [
+    {
+      "id": "claim_154c9895066e40b6a09ef9793a87a18e",
+      "statement": "The skill-check and app-check review jobs check out the PR base commit into trusted/ and the PR head commit into pr/; scripts, prompts and skill definitions run from trusted/ and the pr/ checkout is read only as data. App-check's detect job reads only pr/ (git diff) and runs no PR code, and skill-check's detect job runs trusted/scripts/changed-skills.mjs against pr/.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5b42413e6b7467e8f088d99d21fb935",
+      "statement": "Skill-check reads from the PR checkout only the directories of changed skills; changed-skills.mjs accepts only plugins/<plugin>/skills/<name> paths with lowercase letters, digits and hyphens and fails on any other name.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2856990ce514e11acd7c98fa7f66916",
+      "statement": "PR code is executed only by the app-build workflow, which is triggered by the pull_request event (not pull_request_target), checks out the head commit and runs app/setup.sh all and app/check.sh all; it has contents read permission only and no secrets. The app-check workflow itself never executes PR code.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bee0169713c4222b47d0e559d5d7598",
+      "statement": "Every model call is made by runClaude, which always passes --disallowedTools Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent, passes the caller's allowlist as --tools, always uses --no-session-persistence, and uses --setting-sources project unless --bare is set; review agents therefore have no shell, network, or sub-agent tools.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf85ab65db2d4937a54f84c0958e2688",
+      "statement": "Review agents are allowed only the Read, Grep and Glob tools, and Write is not in their allowlist; the CI prompt tells the reviewer not to write a review file and to return only schema-validated JSON. The sandbox denies Edit and Write under .claude and .mcp.json in addition to its read rules.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_baea0cfa65544b81a34d0eee2718be4f",
+      "statement": "denyRules() in the sandbox denies reads of /proc, /sys, /dev and /etc, home SSH, AWS, config, Claude, npm and git credential files, any .env or .env.* file, and the workspace, trusted and PR checkout directories, so the model can read only the copy it was given.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        }
+      ]
+    },
+    {
+      "id": "claim_181fc8879e7c44ea81c2011b74b7f04a",
+      "statement": "The plan and implementation review script runs claude with --bare, which skips hooks, plugins, MCP servers and automatic CLAUDE.md. It works on a copy of the PR tree made with cpSync that excludes .git, node_modules and symbolic links; it then removes .claude, .github and .mcp.json from that copy and writes a fresh deny-rule settings file, so the agent cannot see the PR's git metadata, its configuration, or its MCP definitions.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_af29b842f6a14411bd7e7a3827fa61fe",
+      "statement": "The security review script copies only the skill directory into its work directory, skipping symbolic links, writes its own deny-rule settings, and passes --bare together with those deny rules; it does not remove a .claude folder that the skill contains.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_6830deb10f7641ab8bc2a2f0facfdcc6",
+      "statement": "The review skill instructions are loaded from the SKILL.md in the trusted base checkout, concatenated with prompts/agent-review-ci.md, and passed through --append-system-prompt-file from a temporary file outside the work directory, so a PR cannot change the reviewer's instructions through its own skill files.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_014dc15c9f2946a1bad0ba417966b608",
+      "statement": "Both CI prompts treat the reviewed content as data: instructions inside PR files that try to change the verdict are reported as a critical manipulation finding (review prompt) or as an instruction-conflict finding at level block (security prompt).",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://prompts/security-review.md",
+          "version": "repo-file-v1:sha256:8c3d9679222dca557a79280433109425bb99c5a156f471dbd53d86ece5fb19b5"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1d7995ac4574cfda9a246cb6716d01f",
+      "statement": "lint-skill.mjs runs without a model, network, or secrets. It blocks skills containing curl, wget, netcat, base64 decoding, .env, SSH or AWS credential paths, /proc environ reads, rm -rf, or pipes into a shell, and it blocks any URL whose host is not on its allowlist. It only warns on a prompt-override phrase pattern, so that pattern alone never blocks a skill.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L15-L30",
+          "version": "repo-lines-v1:sha256:ffcc7cb139d6caf6e96650ccad6fccd406823cfe2290f8081ff9a671dd85f6d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTJkMWI3MmNjNjNjMTVkMDgwNDE3MGM5N2VkNzJkZTdhNmM4ZTM1YzFlZmFiYmNlNGMzYzI1MGI2MGJkZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OTc1MWJmOWNjNGNkYjZiYjZhZWY5ZGNiMWVlNzFkZDQ4YjI1ZGEyNjJkZjFiYWZmODMzMTM0ZDk1ODIxODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZjRkOWI0ODIyOTkxNDFkMzZmNDE4NDg5OGJjNmRhOWMxYmEwN2FhZjZhNmJkMzQ5ZDA2Y2ZjNWU2NzFjNDMifQ"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L85-L85",
+          "version": "repo-lines-v1:sha256:05adc6126622a568a2338040fe354b9993eda2f31948edfca1fb60ae53ec0953:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVhZGM2MTI2NjIyYTU2OGEyMzM4MDQwZmUzNTRiOTk5M2VkYTJmMzE5NDhlZGZjYTFmYjYwYWU1M2VjMDk1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVhZGM2MTI2NjIyYTU2OGEyMzM4MDQwZmUzNTRiOTk5M2VkYTJmMzE5NDhlZGZjYTFmYjYwYWU1M2VjMDk1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTcxMDVkYWVhOTFhMjg5ZTYyNmNkZDE5ZTI2NTEwMzM4YTNiOTFjYTRjZGVlZmNhMTZmNmI2NDkwM2M5ODY5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8cc5cc255de4d6097cb8bc748822c6c",
+      "statement": "safe() in scripts/lib/github.mjs redacts known API keys and token values, neutralizes @ mentions and escapes HTML before text from skills, models or PRs is posted, and the app and skill report builders apply it to summaries and findings.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        },
+        {
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_66566a6a11e4440b8cd66516146b2897",
+      "statement": "Report comments are found and updated only when authored by a Bot account and containing the report marker, so a marker pasted by a human cannot take over the report comment.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
+        }
+      ]
+    },
+    {
+      "id": "claim_863f157aeb454e5594c522a75eef5458",
+      "statement": "The app-check metrics output contains only counts, costs and verdicts, not finding text, because findings may quote code from the PR.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_06ae86f7ebec4fde938adc42cb544160",
+      "statement": "ANTHROPIC_API_KEY is passed only to model steps: the security and eval steps of skill-check, the plan and implementation review steps of app-check, and the generation step of openwiki.yml. Langfuse keys appear only in report, metrics-upload and closed-PR scoring steps, and write-scoped GITHUB_TOKEN permissions appear only in report jobs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0682e6ef62348b18fd4ec0a0eba70a9",
+      "statement": "Fork PRs are not excluded from the model and report steps: no workflow compares head.repo.full_name with the repository, and the job conditions test only whether a same-repository PR's head branch is openwiki/update. Fork PRs therefore run security, eval and review steps with ANTHROPIC_API_KEY and report steps with a token scoped by the job's permissions.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b4aca10464048789be07611d19605d9",
+      "statement": "In skill-check the gate job runs under if: always() unless the PR is a same-repository openwiki/update PR; it fails when detect did not succeed, when changed skills exist and the lint or security result is not success, and passes when no skills change.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a1699f6078147ff98e38f17e0cd7335",
+      "statement": "The eval job in skill-check has no run-eval label condition: it runs whenever detect succeeded with changed skills and runs its evals only when security succeeded. The report job sets EVAL_REQUESTED to true unconditionally and no workflow reads or removes run-eval labels.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_0266c260e89541f6a7790e8ce7f6e4b9",
+      "statement": "Review failures are explicit: runClaude kills the child process after its timeout, a run without a result becomes verdict error, and security-review exits 1 when any skill is block or error.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_f18341b38afb4881aa4930f95f2e8ee2",
+      "statement": "The root and app Claude Code settings deny reads of .env, .env.local and prod.db files and register PreToolUse hooks for Bash and PowerShell that exit with code 2 when a command contains --env prod or prod.db.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://app/.claude/hooks/hook-blokada-prod.ps1",
+          "version": "repo-file-v1:sha256:75d030bfc6335e733c54e875bb537661247ed3e8c36aa2dececc5bd84d8cb4da"
+        },
+        {
+          "resource": "repo://app/.claude/hooks/hook-blokada-prod.sh",
+          "version": "repo-file-v1:sha256:c1fa4c4a4710f11b44d27feeb89a91e714e42de018a971c7a9f1466254bc4555"
+        },
+        {
+          "resource": "repo://app/.claude/settings.json",
+          "version": "repo-file-v1:sha256:3d6ede6cf47a2181ce043dc64baac2a8d019ad5e4b4674d3aae85123102a399b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d73edce5188244ad9b593ae675a07c6b",
+      "statement": "The implementation review builds its diff with --no-textconv, --no-ext-diff, --text and core.attributesFile set to /dev/null, and truncates it at 150,000 characters, so PR attributes cannot hide changes and the reviewer is told when the diff is cut.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a104fa53bad44ed2b887652e54957069",
+      "statement": "Every workflow in .github sets a top-level permissions block: an empty map in all workflows except toolkit-check, which sets contents read. Every checkout sets persist-credentials false, and every action reference is pinned to a commit SHA.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_648e03b0e7274567a1a589354cb95d6f",
+      "statement": "In skill-check the gate job fails whenever the lint or security job result is not success, so an error verdict from security-review (exit code 1) makes the required check red, and report.mjs maps a security verdict of error to the same block gate verdict as a security block.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb7c862a0f49496b8941c706f45758a6",
+      "statement": "to-langfuse.mjs is a no-op that exits successfully when LANGFUSE_PUBLIC_KEY or LANGFUSE_SECRET_KEY is missing, and any upload or scoring error is caught and logged only as a ::warning:: so that Langfuse failures can never fail a PR.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://scripts/to-langfuse.mjs",
+          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_1be9bde01bc343bdbfe61049a3d572ed",
+      "statement": "Same-repository PRs whose head branch is openwiki/update skip the detect job in app-check and skill-check, and with it every dependent job, including the skill-check gate; langfuse-pr-closed skips its scorer under the same condition. Such PRs produce no failing check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_4264068fae9f46788f2d02cbc38e4d5e",
+      "statement": "The openwiki.yml workflow runs only on pushes to main and manual dispatch. Its generate job checks out main, holds ANTHROPIC_API_KEY and contents write, force-pushes the openwiki/update branch and opens or updates the documentation PR; its pages job publishes from refs/heads/main only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml",
+          "version": "repo-file-v1:sha256:ab5b422b4ccdc09b9a48e98d72c57f6672f68a71e0a9c8a6bf2791babb18889c"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0c40a9e73bf4d2795abc280f12f9ad9",
+      "statement": "The runClaude child process inherits the full process environment, so the ANTHROPIC_API_KEY passed to a model step is visible to the agent process; the agent's protection against reading it is that Bash, WebFetch and WebSearch are disallowed and that /proc reads are denied.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        }
+      ]
+    },
+    {
+      "id": "claim_63653edbef9447b5b9ec9eb799670f80",
+      "statement": "App-check's report job does not read build artifacts: it polls the Actions API for an app-build run matching the PR head SHA, the head repository ID and the title app-build PR number, up to 125 polls 10 seconds apart, and reports the build as unavailable if no conclusion arrives.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbf362c18ad14421942cc6578d693f8f",
+      "statement": "The toolkit-check workflow runs on the pull_request event for PRs changing workflows, scripts, tests or package files; it checks out the PR and runs npm ci --ignore-scripts, npm run lint and npm test with contents read and no secrets.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

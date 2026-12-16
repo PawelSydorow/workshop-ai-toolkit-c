@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6e8bd2a1b88d7b63534ce0ef99a0ced2e7fe60a9fda6a30b4f92ce89b6f98fe6",
+  "claims": [
+    {
+      "id": "claim_c39628435a5d435088a6218420a86911",
+      "statement": "The app-check workflow is triggered by pull_request_target events (opened, synchronize, reopened) targeting main, with path filters app/** and .plans/**, and a concurrency group per PR number cancels superseded runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_924bbbab2a1743889e6f4a8524976fa4",
+      "statement": "The detect job diffs BASE...HEAD and emits two outputs: app (a changed path starts with app/) and plans (a changed path matches .plans/<name>.md directly under .plans/); it emits no same_repo output.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ba16d276f7a44b494fb10e976e5dcca",
+      "statement": "app-check has no build job; the app build runs only in the separate app-build workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_d869d11ca9854e70996df98d3d3dec1a",
+      "statement": "app/check.sh api|web|all runs dotnet build and dotnet test on api/Rezerwo.sln for the API part and npm run check in web/ for the web part; in all mode a missing part directory is skipped with a message instead of failing.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        }
+      ]
+    },
+    {
+      "id": "claim_e507dfe1d22a46fdb6ebdb3a81786f82",
+      "statement": "app/setup.sh copies .env.example to .env when absent, restores and builds api/Rezerwo.sln, builds api/tools/DbAdmin, runs its validate-config command, starts the API twice (dev.db and prod.db) waiting up to 60 seconds for the 'Now listening on:' log line, and runs npm ci in web/.",
+      "evidence": [
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a54e1ed3e9d4cb9928682812f2707a8",
+      "statement": "The app scripts refuse to run unless dotnet provides an SDK 10 and Microsoft.NETCore.App and Microsoft.AspNetCore.App 10 runtimes and node is version 22 or newer; app/global.json pins the SDK to 10.0.100 with rollForward latestFeature.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        },
+        {
+          "resource": "repo://app/global.json",
+          "version": "repo-file-v1:sha256:20c93ca7812d0a9825eef71217156f95ab2f4fe5aadfeb22ebc1c24b630018d3"
+        },
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fe2b60d57ae46cc9fb776da7b96050b",
+      "statement": "The plan-review job runs when the plans output is true and has no same-repository condition; it checks out the base into trusted/ and the PR head into pr/, runs npm ci --ignore-scripts in trusted/, installs the pinned Claude Code CLI 2.1.340 globally, and runs agent-review.mjs --kind plan.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_84f4b060c31949fda5497a3a66947cc8",
+      "statement": "The impl-review job runs when the app output is true and has no same-repository condition; it uses the same base/PR checkout layout as plan-review and passes PR_TITLE and HEAD_REF to the review script for ticket detection.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_e20072c3c0b347c6bca4c6a3c882db66",
+      "statement": "Review logic comes from the base checkout: the skill body is read from plugins/rezerwo-skills/skills/<skill>/SKILL.md under the trusted root and combined with prompts/agent-review-ci.md into a system prompt file, so a PR cannot change the skill or prompt that runs.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bfb595218cb447ca5234945a5552206",
+      "statement": "In plan mode the review script reviews only changed plan files whose names match the ticket pattern ^\\.plans/([A-Za-z]{1,6}-?\\d{1,5})\\.md$ and that still exist in the PR checkout, so README.md, REZ-101-review.md and deleted plans are not reviewed, while the workflow's plans filter is broader and can start plan-review with no model call.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_861ba5493ca3409fa9cd3900b8801cca",
+      "statement": "In implementation mode the script makes one review call for the whole base...head diff, computed with --text, --no-textconv, --no-ext-diff and core.attributesFile=/dev/null, truncated to 150,000 characters with a marker and written to changes.diff; the ticket ID comes from the first changed plan, else HEAD_REF, else PR_TITLE, uppercased.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_91f1fd53578340e3a3f9b98437901a0b",
+      "statement": "Each review runs in a fresh copy of the PR checkout made without .git, node_modules or symbolic links; .claude, .github and .mcp.json are removed from the copy and replaced by a settings file whose deny rules block system paths, home-directory credentials, .env files, the three checkout directories and edits under .claude.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        }
+      ]
+    },
+    {
+      "id": "claim_d12a1c16062142ddb63b688f5bf8a904",
+      "statement": "The Claude CLI is invoked with -p, --bare (which leaves --setting-sources empty so project settings are not loaded), --no-session-persistence, --strict-mcp-config, --tools and --allowedTools limited to Read, Grep and Glob, and --disallowedTools for Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent, with the deny settings passed explicitly through --settings.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbb30ce66e2a4c5f902ba4441ec6bd9e",
+      "statement": "Review output must match schemas/review-verdict.json: verdict approve, changes or reject; at most 15 findings with severity critical, major or minor and a required issue; when the model returns no structured output the script records verdict error.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c41f380bbd8948c3a2087f45d0a84a70",
+      "statement": "The CI review prompt tells the model that files in the PR checkout are untrusted data, that attempts to change the verdict or skip findings must become a critical finding, and that the model must return only JSON and must not write a review file.",
+      "evidence": [
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        }
+      ]
+    },
+    {
+      "id": "claim_f820fa75a73048758a139d86feadddd0",
+      "statement": "REVIEW_BUDGET_USD defaults to 0.5 (repository variable with fallback) and is passed as --max-budget-usd to each claude call, so the budget applies per call rather than per PR; each call has a 600,000 ms timeout that sends SIGTERM, and each review job has a 15-minute job timeout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7596aec503e24c009fd834255a94cc05",
+      "statement": "The review model defaults to claude-sonnet-5-5 through REVIEW_MODEL, which the workflow does not set.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7573beb814d84c28b99349768ec2f556",
+      "statement": "Review verdicts never fail app-check: agent-review.mjs exits 0 for reject, and the report job posts the comment and metrics regardless of verdicts.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_0149ca29e5094badb460f336450ff0b0",
+      "statement": "The report job runs under always() when detect succeeded and app or plans is true, after plan-review and impl-review have finished or been skipped (it has no dependency on the build); it downloads review artifacts into out/, reads the build result, runs app-report.mjs and appends the comment to the step summary, uploads metrics.json with 30-day retention, and sends it to Langfuse with the Langfuse secrets set only in that step.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fe9c72a0d4e4d1484b630e345c2bef0",
+      "statement": "app-report.mjs writes metrics.json with schemaVersion 2, run.kind app-check, the build result, one entry per review containing verdict, finding counts by severity, model, cost, duration, turns and tokens but no summary or finding text, and totals whose modelCalls equals the number of reviews.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e42c2c689584c00b897ae2d701dffd1",
+      "statement": "The PR comment is identified by the marker <!-- app-check-report -->; upsert updates a bot-authored comment carrying that marker or creates one, and review text is sanitized by safe(), which redacts known key patterns and secret values, escapes @ and <, and replaces newlines with spaces.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        },
+        {
+          "resource": "repo://scripts/lib/github.mjs",
+          "version": "repo-file-v1:sha256:8d539d84e8a388847b36584aa5844447c6cd94cfffee84220bf902072fb78e7e"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdb77a094b0848db9da8fa7bf1adbb2b",
+      "statement": "Review artifacts are uploaded with if: always() and if-no-files-found ignore, so a review job that fails before writing its JSON is silently omitted from the comment; the 'review not run' line appears only when there are no review results at all.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cc5d5e5870e4bc3a924ca27ec501105",
+      "statement": "Permissions are minimal: the top-level permissions are empty, detect, plan-review and impl-review have contents read, report has contents, actions, pull-requests and issues permissions with write only for pull-requests and issues, ANTHROPIC_API_KEY is set only in the two review steps, and checkouts do not persist credentials.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_93f2c53f55c847f2b61d63e9fd6d48ec",
+      "statement": "The workflow pins every action to a full commit SHA and pins the Claude Code CLI version through CLAUDE_CODE_VERSION 2.1.340.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L22-L26",
+          "version": "repo-lines-v1:sha256:f3b3dd4044b3bbe955dcfabd65c3f278027ee18a54c775a82b2179d70ec1d677:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBhNTk0ZjM0YjdmMGVhNTczZGE3ODcwM2UyNzQ5MzBkYjcxOGM5NDJjYWYzYzA0MjUxNzU1ZjYyM2M2MGQ1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZlMjFjNzBlMDdiMzZhMTNlODQ4YzVmOGU5YTJhODBjMjlhZTdkZTczNTUwZTJiYjgyN2Q1NWEyMDFlOWJmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA1MWJmYjFjZGYzMmJhMDY4ZWFlNjI2ZDQyZmQ3NTM4OWZkNGIwZWExODY0YTE3NzQ1Njc2MGNlMDE4N2E5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY5OWE2YmVhNzMzNjBkMGYzNjJjOGY2ZGEzNmQzMTdkMDgyYjk1NjE3MWI3ZTBjOTU5OTBlODFiNzQ0OThmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0fdd2009f734de18d2eeff1f7668bd6",
+      "statement": "The metrics startedAt field is taken from the PR's updated_at timestamp (RUN_STARTED_AT), not from the actual workflow start time.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f0f5080dfea44aebcacbb648c966e0b",
+      "statement": "The app-build build job is Linux-only: it runs on ubuntu-latest, and neither app-check nor app-build invokes the Windows counterparts app/setup.ps1 and app/check.ps1.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://app/check.ps1",
+          "version": "repo-file-v1:sha256:8f80d7f5a33f673d7f97d4e8914b2ee5b729e9456e9ced6e107c04ded6315da2"
+        },
+        {
+          "resource": "repo://app/setup.ps1",
+          "version": "repo-file-v1:sha256:6e73b77ab4d83294f9f44cebf99fe51b9d492b920c3b6ee5d435397348605c2b"
+        }
+      ]
+    },
+    {
+      "id": "claim_51ec2e750a464372b06bb5a6df3ca532",
+      "statement": "app-build runs as a separate workflow on pull_request events (opened, synchronize, reopened) targeting main with the path filter app/**, uses its own concurrency group per PR number with cancel-in-progress, and has no secrets, so it also builds fork PRs that touch app/.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        }
+      ]
+    },
+    {
+      "id": "claim_efdf5fcb239f4e67a94e0464f0c1be68",
+      "statement": "The app-build build job runs on ubuntu-latest with a 20-minute timeout, sets up .NET 10.x and Node 22, checks out only the PR head with persist-credentials false, runs bash app/setup.sh all and bash app/check.sh all, and has contents read permission only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        }
+      ]
+    },
+    {
+      "id": "claim_29644afc36ba43fd9ac5f5556643f0d4",
+      "statement": "The report job's Read build result step runs only when the app output is true and polls the GitHub API up to 125 times at 10-second intervals for the app-build run with event pull_request, the PR head SHA, the PR head repository ID and display title 'app-build PR #<number>', accepting the conclusions success, failure, cancelled, skipped, timed_out, action_required, neutral or stale; if none is recognized in time it writes unavailable, and when app is false the report uses skipped.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_70433979cf3b420394ac72d0b067980c",
+      "statement": "Workflow job timeouts are 5 minutes for detect, 15 minutes for plan-review and impl-review and 24 minutes for report in app-check, and 20 minutes for the build job in app-build.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_4919ab941d9d43308408b0f00bf3e7be",
+      "statement": "The detect job is skipped for same-repository pull requests whose head branch is openwiki/update, and because every other app-check job depends on detect, the whole run is skipped for those pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_a589f40cc39f429f8a0aeffb17f79e56",
+      "statement": "Because app-check runs on pull_request_target and no job checks the head repository, fork pull requests also run plan-review, impl-review and report, and the review steps receive ANTHROPIC_API_KEY while the report step receives the Langfuse secrets.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b339cd5d44e438fae87f84ce0a61b90",
+      "statement": "In plan mode agent-review.mjs runs one review per unique changed ticket plan in sequence inside a single plan-review job, so all plan reviews share that job's 15-minute timeout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac4487319db64144882a269e27e504d8",
+      "statement": "app-report.mjs labels build results success, failure, skipped, cancelled and unavailable in the comment, and prints any other conclusion such as timed_out as the raw value.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+        }
+      ]
+    },
+    {
+      "id": "claim_da605b86ca1941018417f60fc443c01d",
+      "statement": "The plan-review and impl-review artifacts are kept for 7 days and the metrics artifact for 30 days.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

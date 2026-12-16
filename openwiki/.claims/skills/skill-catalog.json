@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:86758ca38032ea620922945287a26c09a9417ac41009c08efca8aab7c68a51bf",
+  "claims": [
+    {
+      "id": "claim_3be4315d56f149dcb669d46917945e58",
+      "statement": "The rezerwo-skills plugin at plugins/rezerwo-skills contains exactly eight skills under skills/, each a directory with a SKILL.md and an evals/cases.yaml: rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, and decision-record.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
+          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md",
+          "version": "repo-file-v1:sha256:b8d9df39c72c70833d0e4e3e042a27d2dcf02764d1afd25019919d4e02cc30b7"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md",
+          "version": "repo-file-v1:sha256:5c5795b2cddaae1723ff976c52e7bff1677aefcfa4dd13b8b46939c38c5f1938"
+        }
+      ]
+    },
+    {
+      "id": "claim_869510f3e2694f3eb4fa2e029d089dc3",
+      "statement": "The root marketplace (.claude-plugin/marketplace.json, named rezerwo-skills) lists a single plugin with source ./plugins/rezerwo-skills at version 0.2.0, matching the version in the plugin's own plugin.json.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_efb53134b0424a4ca27bcb02bc7f07fc",
+      "statement": "The root .claude/settings.json declares a directory marketplace at path \".\" under extraKnownMarketplaces and enables rezerwo-skills@rezerwo-skills, so the plugin is available to anyone who trusts this repository, while project settings take effect only after the directory is trusted.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://README.md#L147-L169",
+          "version": "repo-lines-v1:sha256:6f43d0cb4e73dea0f2ae688a63a2d705cec3e3112002ca38c0a57c60e140df6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNjMWRiYjNhZjc3NTJjMWE4ODE1MmZhNDFiMzUzOWVkNDMxNjhkYjViNDdlNjgxYWJiMzA1ODE1ZDcwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYzNhYWJjMTM2YWI0MzY5ZjRkNmRhOGMxODlmOGMwNDYyZDdhMmFiYjhlMmEzZDM2Njk5YjVkNzgzZmFhYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDA5NDIwZTg5OWE1OGJlYjgwNGZmZWJhNDQzM2EzY2NhNzI5ZTIwNGU4MzJkMWQ4MmVmOGIyZWRkNzcwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0ZWQ1MTcyZTAxOTM5ZGViZjg0NGYxNmY1ZTU3N2UzYmMxNmVmYzAwYzUwYzU1NmQ0Yzc2ODQzOTYwNWUxNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f33911a3cab4422bdc11a40078b4a11",
+      "statement": "The SDLC skills form an ordered chain in which each step writes an artifact in .plans/ for the next: rez-plan writes .plans/<ID>.md, rez-plan-review writes .plans/<ID>-review.md, rez-implement implements the plan, and rez-implementation-review writes .plans/<ID>-impl-review.md; rez-delivery runs this chain in order for one ticket.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L30",
+          "version": "repo-lines-v1:sha256:7b9a704a6d16dd0bfaeaba5b97fe5f51e846340f607bab889a113a9e5667406c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZDFmMjY1NDdlOTg4MTA0MzVlN2JiZTU1NzgzZjM1OThiN2Y1N2M4MzEzYzBkYzg2MDYxMTMyYTNhOWJkYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NjQ3OTBlNDc2YzJiMDNmNTJlNWMzMDIzZjIxYWJiYjdmMzU1N2VlNjA2OGUwNjc3MDI1ZmVmMTVjOWE0YTIifQ"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fb7d5a3bf7b481faca5b6c6a869340e",
+      "statement": "rez-plan must produce a plan in English with the sections Scope, Files to change, Steps, Tests, and Risks, limited to at most 10 steps, and it overwrites an existing .plans/<ID>.md; its allowed-tools are Read, Grep, Glob, and Write.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
+          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbe5784a85254f40935d6a76b3cc05ee",
+      "statement": "rez-plan-review returns the verdict 'changes needed' whenever at least one finding is critical or major, and its checklist requires every acceptance criterion to map to at least one plan step and one test.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6c9b331004c4cbd8933300a5b083f12",
+      "statement": "Only rez-implement and rez-delivery have allowed-tools entries for Edit and scoped Bash (Bash(dotnet test:*) and Bash(npm test:*)); rez-implement is instructed to change only the files the plan needs, not to alter existing tests unless the plan requires it, and not to add dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        }
+      ]
+    },
+    {
+      "id": "claim_be863c2c856d413091f0c00981db488f",
+      "statement": "rez-implementation-review takes its input from a named diff file or from git diff main...HEAD, reads the plan and ticket, uses the verdicts approve, changes needed, or reject, and saves findings to .plans/<ID>-impl-review.md.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_e50e4f53e95549acb7353e6ed41b7aa4",
+      "statement": "pr-description, tests-from-criteria, and decision-record are helper skills that do not depend on .plans/: pr-description and tests-from-criteria have only Read, Grep, and Glob and answer in chat, while decision-record also declares Write but is instructed to save a file only when the user asks.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
+          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md",
+          "version": "repo-file-v1:sha256:b8d9df39c72c70833d0e4e3e042a27d2dcf02764d1afd25019919d4e02cc30b7"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md",
+          "version": "repo-file-v1:sha256:5c5795b2cddaae1723ff976c52e7bff1677aefcfa4dd13b8b46939c38c5f1938"
+        }
+      ]
+    },
+    {
+      "id": "claim_38fde7e0f6ba4d73b335c8da30d8f2d5",
+      "statement": "The rez- prefix distinguishes these skills from Claude Code built-in commands such as /plan, /review, and /security-review.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L37-L41",
+          "version": "repo-lines-v1:sha256:923b88e62dcb30ac1cea7ff32b6381c46f242db75673375db9ae438fe9cf936e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhkNTU0NzM4Y2ViYzU2N2FmZGM2MjcyZWQ0NzRjZjJlN2IyM2U3ZDM1NDYwNjc3OTUxZmU5ZGE2NTNmZTNjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFjMTAzMWI2YTdkOTJiMDY2OGYzNDUyODhjYmRlODU3OWJlYzgwYzFkYzc2ZDM0YjgwMTNlZTIxMzAzMzc0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_621ba5ded8ea478b8369de12cbbdaf94",
+      "statement": "The plugin can be installed three ways: through the repository's marketplace via .claude/settings.json or /plugin marketplace add, through claude --plugin-dir ./plugins/rezerwo-skills for headless or quick local runs, and through npx skills add which copies skills into the project so they can be edited locally.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://README.md#L147-L174",
+          "version": "repo-lines-v1:sha256:35306b468cf2229cdf268a85c0ee147e0aebfc6845234be44e8bb2671abfce4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNjMWRiYjNhZjc3NTJjMWE4ODE1MmZhNDFiMzUzOWVkNDMxNjhkYjViNDdlNjgxYWJiMzA1ODE1ZDcwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZDg4YjNhODViZGI2OWVmMGIzZmY1Yzc2MzEwODRhNjU5YjQ0YTY2YTQyYjVkYzMwNTNmYjhlMjZiYjc4ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDA5NDIwZTg5OWE1OGJlYjgwNGZmZWJhNDQzM2EzY2NhNzI5ZTIwNGU4MzJkMWQ4MmVmOGIyZWRkNzcwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_753d7a28565442bba7077489226f70d6",
+      "statement": "The lint script blocks a skill whose name differs from its directory name, which declares hooks, which contains a .claude directory, script, executable, or hooks file, which uses an unrestricted Bash in allowed-tools, whose SKILL.md exceeds 500 lines, or whose evals/cases.yaml does not contain 2 to 3 cases.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_1470e2c3843542428bfb2b2d729b68d0",
+      "statement": "The app-check workflow runs the plan review only for changed .plans/<ID>.md files and the implementation review only when app/ changes; both invoke scripts/agent-review.mjs from the base-branch checkout (trusted/), and that script loads rez-plan-review or rez-implementation-review from its own checkout rather than from the pull request, so a pull request cannot change the instructions that review it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L10-L16",
+          "version": "repo-lines-v1:sha256:311bf2e7cdd0b08b34a4fc0366a6dfdea1bd7b45aef68421d83d3b26ad6e38b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAxOGZiYzc4YjI2OTQyNTRjMzA2ZGM3ZDdlMTI1OTNmYjYxNzUwYzljNDRhOTAxNzRjMDAwYTlhYmYxMjk2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY5ODM2ODY3NzcyZmM3MDNlY2IwNTkxMDY0ZjUxOGNjOWIxMGZmNTE1NTZmMjM2ODk0ZGFjODkwZDgwZDAwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlMGUxZDk5ZmNhODEwODJkOTZiOTdmN2QwNzVhZTZhZDU3MTcwZDUzYzc2ZGQxYWM5NzBiYmQ0NjFmZmY1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L108-L120",
+          "version": "repo-lines-v1:sha256:571efe4a43e3bcb8ae26c657d19c272696ade7a1eb609fdcdb58d1416c020ee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTVlN2JjZDc3OTNmMTYxMmQwNDgyN2QzMzBlM2JjY2MwMTk4OTI2NzAxYjZkMGNlN2JkZGFlMjM3ZDQ3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZWE1ZjkzOGVkYmVmYmIxOTYyNWYzZDE1NmNhNDkwNTg1MGZkYjViYzc5YWJhNjI1MTc2MDA5NjJkMzlkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMDg2NGE0MjM4OGI0NmM4N2Q5ZjJhYzIxNWU0NWEyNTViNDM1YzQwMTMxMDJmZjU5NDNlZGE4ZmZkZWE4NGYifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml#L74-L86",
+          "version": "repo-lines-v1:sha256:d359783382a5373e13eb8325a17715baf8d22075f68c2779b04e040f349de28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMzNkMmY5NzJiYWIyZDI4OGFhMjI0MjI2OGY2YTRiZWEyYWY1MDg2MzkwZDI5YTlkYmQzZDNjZDA3MzlmYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZWE1ZjkzOGVkYmVmYmIxOTYyNWYzZDE1NmNhNDkwNTg1MGZkYjViYzc5YWJhNjI1MTc2MDA5NjJkMzlkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3OTM4YTUzYzRjNWViMjQ4MzU5MmYxODkzY2YzMDBlNjI1NjU4OTUyY2Q0MzlhNzdmOWJlZTIzMzQ0ZGNjM2YifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b4e8af8d583497591bd8d682402a5e7",
+      "statement": "The project settings file also denies agent reads of app/.env, app/.env.local, app/prod.db, and ./.env, asks before git push, and wires PreToolUse hooks for Bash and PowerShell to the application's production-block scripts; these settings are separate from each skill's allowed-tools.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/settings.json",
+          "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
+        },
+        {
+          "resource": "repo://app/.claude/hooks/hook-blokada-prod.sh",
+          "version": "repo-file-v1:sha256:c1fa4c4a4710f11b44d27feeb89a91e714e42de018a971c7a9f1466254bc4555"
+        }
+      ]
+    },
+    {
+      "id": "claim_15a1f73c2b5548c48df29cf082203a42",
+      "statement": "The rez-delivery skill orchestrates one ticket through plan, plan review, a mandatory stop for the user's approval, implementation, collection of git diff and status plus new files, implementation review, and pr-description; it uses git only for reading and leaves commit, push, branch, and PR creation to the user.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_bba5cc6ee2f64c598effcf6e8b53a054",
+      "statement": "The plugin is owned by Rezerwo: the root marketplace lists owner Rezerwo and the plugin manifest lists author Rezerwo, while the plugin and marketplace entry are named rezerwo-skills.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0e5da09eaa94fe8bbbd657041b25eea",
+      "statement": "The skill-check workflow lints and security-reviews only the skill directories changed in a pull request: changed-skills.mjs maps changed paths under plugins/<plugin>/skills/<skill>/ to skill directories, and the lint job passes only those directories to lint-skill.mjs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L57-L59",
+          "version": "repo-lines-v1:sha256:64c5221bdceb1c9e7cc3ed9177e402ad5abc199a033c1dd2e511a699268d2609:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzOGY3NWY4OTFkMTdkODdiY2JjZDlmYWVmYjNkYzZiZDhjMWI5Nzg5ODhhMWYzMDZiNzkwNTIzOGViZTkxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYwMzliNTM5MjNjZTllYjkxYTg5MjhkYzY0ZjFmOGVjNzBhMTdjNTkwNWVkNDNmMWFjNTE0ZjkwYTZkMjZiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJiMzU1ZDJkNjMzZTRiMmRmNmM1OGIzNDdhOGEzNGU4MzEzNjU1ZjEwYWU2NGUzZWYwNDIzM2IyMGEyOWM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVlYjU3ZTkzYTMxNjBjY2VhYTZlZmZhMzhhZTc3YTE3MmIzYjAzMjQ1MGRlNjViNjUzZDNkZTk5M2YwOTUyMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml#L82-L90",
+          "version": "repo-lines-v1:sha256:bca8d8a3542147cc41c64f9cdff1bbf40f1c8054688576c9198eef42a88738a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkNTk1MTZkMTM0MWIxNDY0YWNiMmMyOWI1OGMxYWQ5ZjM2ZDVhYjlmMjc2ZmM5MzQ3NWQ5ZDQ3YzRhNzRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYzMWFjOGU1NjA5ZDIzNGM2NGRiYmNiYmUzNTQzYjBhZjBkYzRjMTcyYzZkYjIzOWYzZjZkMjIxZjcxZGE1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmMyM2EyYzQ3NjQ0YWNhYjE1NWVlNzMyYjNiYjkyZTMzYzViMjkzYWQ3M2U0ZTNmMGJlNDczZTc2MGM3OWQxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIwZGUzZWJkMmMzYmY0ODkwOGFjMTVhM2U5NWU4ZTZjOWZiZWYzMGViMDI4N2M4NGRhNTM3NDUzMjQ0ZjI2NSJ9"
+        },
+        {
+          "resource": "repo://scripts/changed-skills.mjs",
+          "version": "repo-file-v1:sha256:2e77ad943b996dc2f3ae66d2b1a24c2344c47218e60fc5615bc08138e1ddd497"
+        }
+      ]
+    },
+    {
+      "id": "claim_64f0f63b4a3d4e6fa32c83d6e611a8d7",
+      "statement": "Each of the eight skill directories under plugins/rezerwo-skills/skills/ carries an evals/cases.yaml next to its SKILL.md, and lint-skill.mjs blocks a skill whose cases file does not contain 2 to 3 cases.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:a0c5d86190b38c02dacef688eaeee89ae271c60908e7d6afdae1ada96735aa40"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:f308547d5160f74c1985ed3650e71000a04dfa7611a929b0bd1837a22fb990a0"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}

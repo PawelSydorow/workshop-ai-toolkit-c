@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:78b838334fe82e56b415c9a8e4695993be97912bd4bacd7b8f37fa7e48d85919",
+  "claims": [
+    {
+      "id": "claim_0cc346812f194b0f9c070482a94d3de3",
+      "statement": "`npm run lint` runs `scripts/lint-skill.mjs` over every skill under `plugins/rezerwo-skills/skills/*` and makes no model or network calls.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_3646697db71447c5831b707735c78629",
+      "statement": "`lint-skill.mjs` exits with code 1 when any linted skill has a block-level finding, while warn-level findings alone do not fail the run.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_abd787c698d047779374ec9e809cf7c0",
+      "statement": "The skill lint enforces the contract that `SKILL.md` name must equal its directory name, description must be present and at most 1024 characters, skills may not declare hooks, unrestricted `Bash` in `allowed-tools` is blocked, and eval cases must number 2 to 3 with fixture, prompt and rubric.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee774ecb25ef4c3b8c6a5f8ac5bb6029",
+      "statement": "The skill lint blocks skills that contain executables, script files, a `.claude/` directory, or risk patterns such as curl, wget, netcat, base64 decoding, `.env` or SSH/AWS credential references, or `rm -rf` in SKILL.md and other non-eval files, and blocks URLs outside an allow-list there; inside `evals/` these patterns and URLs only produce warnings.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_45e92a8568084679bd405086206ee284",
+      "statement": "`npm test` runs `node --test test/*.test.mjs`, is documented as the script test suite that runs without a model, and `npm run test:leak` is a separate script that is not part of `npm test`; the model-calling helper reads `CLAUDE_BIN` to choose the Claude executable.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:83e7f4b0a8fd17c70d1d2a0d2c8e5c0142a1823ec6b93b5fac3edd7d43c5492d"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d727896d11c4c6a8d8c8049a5312c67",
+      "statement": "`npm run test:leak` runs `test/leak-probe.mjs`, which calls a model at roughly 0.2 USD, is excluded from `npm test`, and fails if a planted canary from outside the fixture or from the environment appears in eval output.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        },
+        {
+          "resource": "repo://test/leak-probe.mjs",
+          "version": "repo-file-v1:sha256:31f575e1452b69bca588e2bdafeaa41b99ef31b5dddaf16ea66972c0dcb94c0d"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bb8dc3513294d829643f27cdc3f6050",
+      "statement": "Every paid script invokes `claude -p` through `scripts/lib/claude.mjs`, which disallows Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent tools for the model, does not persist sessions, and resolves the executable from `CLAUDE_BIN` or `claude` on PATH.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfe94bd2164c4ec380dcbf13d5aeea61",
+      "statement": "`security-review.mjs` copies a skill into a temporary work directory and reviews it with only Read, Grep and Glob tools in bare mode under deny rules written by the sandbox helper (it does not itself remove a `.claude/` folder from the copy), defaults to `claude-sonnet-5-5` with a 0.3 USD budget per skill and a 180-second timeout, and exits with code 1 on a block or error verdict.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        },
+        {
+          "resource": "repo://scripts/security-review.mjs",
+          "version": "repo-file-v1:sha256:844b4726ff89d07eca6e86b7fd823309de50e3dec55a30717445f0f3a288feb4"
+        }
+      ]
+    },
+    {
+      "id": "claim_59547dc1fb714411b4a7096aae8321d8",
+      "statement": "`run-eval.mjs` spends at most `EVAL_CASE_BUDGET_USD` (default 0.5 USD) on each of two agent runs per case plus a 0.2 USD judge call, and checks the total `EVAL_BUDGET_USD` (default 2 USD) before each case, marking later cases `skipped_budget` when it is exhausted.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfac0e85a78c4ac7b70717743cdf4184",
+      "statement": "`run-eval.mjs` runs in baseline mode when `--baseline` points to a directory containing `SKILL.md` and otherwise in without-skill mode, and it never copies the skill's `evals/` directory into the agent workspace so the model cannot read the rubric.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9151819a329451a86f50b2f72aeaf92",
+      "statement": "`agent-review.mjs` reviews each changed `.plans/<ID>.md` file for `--kind plan` and the whole base...head diff, truncated at 150,000 characters, for `--kind impl`, using `claude --bare` with Read, Grep and Glob only on a copy that removes `.claude`, `.github` and `.mcp.json`, with a default 0.5 USD budget.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52ac55f05a734e04bd19f91b67924cb8",
+      "statement": "The application setup script `app/setup.sh` requires .NET SDK 10 with the .NET 10 and ASP.NET Core 10 runtimes, restores and builds the API solution, validates the DbAdmin configuration, briefly starts the API to create `dev.db` and `prod.db`, and runs `npm ci` in `web/`.",
+      "evidence": [
+        {
+          "resource": "repo://app/README.md",
+          "version": "repo-file-v1:sha256:fc34f8d23e16a069b43c0ad3e91780ff55a9d3465bcffbab2e653eacc7c7aae9"
+        },
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3bdd09e112c47f4b7f15b3012491301",
+      "statement": "The application check script `app/check.sh` builds and tests the API solution with `dotnet build` and `dotnet test` and runs `npm run check` in `web/`, making no model calls; it stops with an error when the required SDK, runtimes or Node.js 22 are missing.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.ps1",
+          "version": "repo-file-v1:sha256:8f80d7f5a33f673d7f97d4e8914b2ee5b729e9456e9ced6e107c04ded6315da2"
+        },
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        }
+      ]
+    },
+    {
+      "id": "claim_c462c00a2bb44db88e29524b7ef005d7",
+      "statement": "Running a model-backed script requires a logged-in Claude Code session or `ANTHROPIC_API_KEY`, and the scripts do not verify the installed Claude Code version, while the CI workflows `skill-check` and `app-check` pin Claude Code 2.1.340 for their paid steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs",
+          "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c14db9320a841f7a640f3291270939c",
+      "statement": "In the `skill-check` CI workflow, lint, security review and eval all start automatically for PRs that change skills, with no `run-eval` label involved; the eval step runs only when the security step succeeded, and the merge gate requires only lint and security, so the eval result is advisory.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+        }
+      ]
+    },
+    {
+      "id": "claim_d30220e5003f4bf686da2924bccde6a2",
+      "statement": "Node.js 22 or later is required for the repository's scripts (`engines.node` is `>=22`), and the fixture tests are documented as requiring Node.js 23 or later.",
+      "evidence": [
+        {
+          "resource": "repo://fixtures/mini-app/README.md",
+          "version": "repo-file-v1:sha256:6a71464594a8c6eb858268de09234244bac3f093896f9bb71fd86aa109881c07"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdf30276e262499a9c54e4478e55a871",
+      "statement": "Claude Code's sandbox (`/sandbox`) works only under WSL2, which needs `bubblewrap` and `socat` installed and the repository cloned under `~/` rather than `/mnt/c`, and a changed skill can be tried with `claude --plugin-dir ./plugins/rezerwo-skills`.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+        }
+      ]
+    },
+    {
+      "id": "claim_099c0aad345a45e9abba2cc95789d98e",
+      "statement": "The `toolkit-check` CI workflow runs `npm ci`, `npm run lint` and `npm test` on pull requests that change workflows, `scripts/`, `test/` or `package*.json`, and it does not call a model.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/toolkit-check.yml",
+          "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
+        }
+      ]
+    },
+    {
+      "id": "claim_54269f789f374391a7580133a2a3dec3",
+      "statement": "The `app-build` workflow runs `app/setup.sh all` and then `app/check.sh all` on Linux with .NET 10.x and Node 22 for pull requests that change `app/**`, while `app-check` runs only the plan and implementation agent reviews and has no build job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-build.yml",
+          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+        },
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+        }
+      ]
+    },
+    {
+      "id": "claim_3291c58b0e044620ac362b0de9b012e9",
+      "statement": "`app/setup.sh` needs network access for `dotnet restore` and `npm ci`, and `app/check.sh` runs `dotnet build` without `--no-restore`, so its first run on a machine without cached packages may download NuGet packages; neither script calls a model.",
+      "evidence": [
+        {
+          "resource": "repo://app/check.sh",
+          "version": "repo-file-v1:sha256:2416f52d5bb9734b26b7084d1c9df30f3b01e8f5b0b177a662184c27f958eabc"
+        },
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T05:46:43.480Z"
+  }
+}
