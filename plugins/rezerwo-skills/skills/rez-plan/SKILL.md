@@ -17,7 +17,13 @@ without guessing what to do and where.
 2. Read the whole ticket.
 3. Read `AGENTS.md` or `README.md` of the directory the change touches.
 4. Find the places in the code that need to change. Read them before putting them in the plan.
-5. Write the plan and save it to `.plans/<ID>.md` in the repository root
+5. Compare the acceptance criteria with the data model the change touches (entities, records,
+   DB schema). For every field a criterion needs but the model lacks (e.g. a booking creation
+   date), add a plan step that introduces it: the field, a value for existing data, and where it is set.
+6. List everything the ticket does not define (e.g. what "week" means – calendar or rolling 7 days,
+   which time zone; how an existing special case, such as a 0% refund rule, interacts with the new
+   rule). Do not silently pick an answer: put it in `## Open questions`.
+7. Write the plan and save it to `.plans/<ID>.md` in the repository root
    (create `.plans/` if it does not exist). Overwrite an existing file.
 
 ## File format
@@ -36,10 +42,15 @@ without guessing what to do and where.
 2. ...
 
 ## Tests
-- test name – what it checks
+- K1 – test name – input … → expected result
+- K2 – ...
 
 ## Risks
 - what can go wrong and how to limit it
+
+## Open questions
+- Q: <what the ticket does not define> – Assumption: <what the plan does until it is answered>
+(or `- None`)
 ```
 
 ## Rules
@@ -48,6 +59,9 @@ without guessing what to do and where.
 - One step is one change that can be checked. At most 10 steps.
 - Describe tests concretely: input data and expected result.
 - Do not put more than a few lines of code in the plan.
+- Every ambiguity goes to `## Open questions` with an assumption; the steps follow that assumption.
+- Every acceptance criterion (K1, K2, K3…) has at least one concrete test in `## Tests`.
+  If the ticket's criteria are not numbered, number them K1, K2… in the order they appear.
 
 ## Output
 
