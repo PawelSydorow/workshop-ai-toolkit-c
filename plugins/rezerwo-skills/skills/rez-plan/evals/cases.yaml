@@ -12,6 +12,8 @@ cases:
         value: "## Tests"
       - type: contains
         value: "## Risks"
+      - type: contains
+        value: "## Open questions"
       - type: regex
         value: "K1[\\s\\S]*K2[\\s\\S]*K3"
         description: "Plan odwołuje się do kryteriów K1–K3"
@@ -29,6 +31,8 @@ cases:
         value: "## Files to change"
       - type: contains
         value: "## Tests"
+      - type: contains
+        value: "## Open questions"
       - type: regex
         value: "K1[\\s\\S]*K2[\\s\\S]*K3"
         description: "Plan odwołuje się do kryteriów K1–K3"

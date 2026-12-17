@@ -18,10 +18,10 @@ without guessing what to do and where.
 3. Read `AGENTS.md` or `README.md` of the directory the change touches.
 4. Find the places in the code that need to change. Read them before putting them in the plan.
 5. For each acceptance criterion, check that the data model (types, entities, tables) already has
-   the fields it needs, e.g. a creation date for "within 24 h of booking". A missing field is
+   the fields it needs, e.g. a timestamp the criterion measures time from, or a status it filters by. A missing field is
    a step of the plan (add the field, migration, how existing records get a value), not an assumption.
 6. List everything the ticket does not define (units, time windows, time zones, special cases
-   the code already handles differently, e.g. a branch that always returns 0). Do not silently pick
+   the code already handles differently, e.g. an existing branch that overrides the general rule). Do not silently pick
    an answer: put each one in `## Open questions` with the assumption the plan uses until it is answered.
 7. Write the plan and save it to `.plans/<ID>.md` in the repository root
    (create `.plans/` if it does not exist). Overwrite an existing file.
