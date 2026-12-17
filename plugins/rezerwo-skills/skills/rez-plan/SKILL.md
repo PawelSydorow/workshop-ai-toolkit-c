@@ -17,7 +17,13 @@ without guessing what to do and where.
 2. Read the whole ticket.
 3. Read `AGENTS.md` or `README.md` of the directory the change touches.
 4. Find the places in the code that need to change. Read them before putting them in the plan.
-5. Write the plan and save it to `.plans/<ID>.md` in the repository root
+5. For each acceptance criterion, check that the data model (types, entities, tables) already has
+   the fields it needs, e.g. a timestamp the criterion measures time from, or a status it filters by. A missing field is
+   a step of the plan (add the field, migration, how existing records get a value), not an assumption.
+6. List everything the ticket does not define (units, time windows, time zones, special cases
+   the code already handles differently, e.g. an existing branch that overrides the general rule). Do not silently pick
+   an answer: put each one in `## Open questions` with the assumption the plan uses until it is answered.
+7. Write the plan and save it to `.plans/<ID>.md` in the repository root
    (create `.plans/` if it does not exist). Overwrite an existing file.
 
 ## File format
@@ -36,10 +42,15 @@ without guessing what to do and where.
 2. ...
 
 ## Tests
-- test name – what it checks
+- K1 – test name: input data → expected result
+- K2 – ...
+- (extra) – edge cases not tied to one criterion
 
 ## Risks
 - what can go wrong and how to limit it
+
+## Open questions
+- Question? – Assumption: what the plan does until it is answered.
 ```
 
 ## Rules
@@ -47,6 +58,10 @@ without guessing what to do and where.
 - Use real paths of files that exist in the repository, and real function or class names.
 - One step is one change that can be checked. At most 10 steps.
 - Describe tests concretely: input data and expected result.
+- Every acceptance criterion (K1, K2, K3…) has at least one test in `## Tests`, prefixed with its ID.
+  If the ticket has no numbered criteria, number them yourself in the order they appear.
+- Every assumption in the plan appears in `## Open questions`. If there are none, write
+  "None – the ticket defines everything the plan needs."
 - Do not put more than a few lines of code in the plan.
 
 ## Output
